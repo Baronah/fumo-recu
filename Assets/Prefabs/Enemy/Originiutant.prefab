@@ -206,7 +206,7 @@ MonoBehaviour:
   mHealth: 100
   bAtk: 70
   bDef: 150
-  bRes: 100
+  bRes: 90
   defPen: 0
   defIgn: 0
   resPen: 0
@@ -220,8 +220,8 @@ MonoBehaviour:
   MIN_MAGICAL_DMG: 0.1
   health: 100
   atk: 70
-  def: 198
-  res: 148
+  def: 150
+  res: 90
   ASPD: 100
   moveSpeed: 210
   attackRange: 100
@@ -270,6 +270,7 @@ MonoBehaviour:
   enemyCode: 10
   size: 1
   CanDetectPlayer: 1
+  IsDevice: 0
   TooltipsPrefab: {fileID: 1652133031232168661, guid: 9194e1666b4b1db4b8a691a7e38af9ef, type: 3}
   TooltipsHoldtime: 5
   Description: A weaponized Originiutant mutant. Possesses an incredibly tough outer

@@ -85,12 +85,10 @@ public class FM_16 : StageManager
     {
         base.OnPlayerSpawn(player);
         player.mHealth *= 2;
-        player.bDef += 15;
-        player.bAtk = (short)(player.bAtk * 1.5f);
+        player.bAtk = (short)(player.bAtk * 1.25f);
         player.ASPD += 20;
         player.defPen += 10;
         player.resPen += 15;
-        player.b_moveSpeed *= 1.2f;
     }
 
     public override void OnEnemySpawn(EnemyBase enemy)

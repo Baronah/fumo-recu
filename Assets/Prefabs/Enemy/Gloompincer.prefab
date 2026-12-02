@@ -221,11 +221,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8775152862550477468, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
       propertyPath: m_Value
-      value: 110
+      value: 120
       objectReference: {fileID: 0}
     - target: {fileID: 8775152862550477468, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
       propertyPath: m_MaxValue
-      value: 110
+      value: 120
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7523077825662678453, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
@@ -476,9 +476,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Gloompincer
   Icon: {fileID: 21300000, guid: 03f453c16c285f045b4ea1f2b45e4156, type: 3}
-  mHealth: 110
+  mHealth: 120
   bAtk: 32
-  bDef: 45
+  bDef: 50
   bRes: 20
   defPen: 0
   defIgn: 0
@@ -491,9 +491,9 @@ MonoBehaviour:
   b_attackInterval: 1.6
   MIN_PHYSICAL_DMG: 0.05
   MIN_MAGICAL_DMG: 0.1
-  health: 110
+  health: 120
   atk: 32
-  def: 45
+  def: 50
   res: 20
   ASPD: 100
   moveSpeed: 200
@@ -545,6 +545,7 @@ MonoBehaviour:
   enemyCode: 15
   size: 0
   CanDetectPlayer: 1
+  IsDevice: 0
   TooltipsPrefab: {fileID: 1652133031232168661, guid: 9194e1666b4b1db4b8a691a7e38af9ef, type: 3}
   TooltipsHoldtime: 6
   Description: A Gloompincer that escaped from the arenas and adapted to life in

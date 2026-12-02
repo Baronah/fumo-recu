@@ -20,6 +20,7 @@ public class UpgradesManager : MonoBehaviour
     public Upgrades upgradeData;
     public UpgradeData GetUpgradeData(SkillName skillName)
         => upgradeData.GetUpgradeData(skillName);
+
     public UpgradeData GetUpgradeData(SkillType type, SkillName skillName)
         => upgradeData.GetUpgradeData(type, skillName);
 

@@ -5044,8 +5044,8 @@ MonoBehaviour:
   MIN_MAGICAL_DMG: 0.1
   health: 280
   atk: 55
-  def: 83
-  res: 98
+  def: 35
+  res: 50
   ASPD: 100
   moveSpeed: 180
   attackRange: 110
@@ -5096,6 +5096,7 @@ MonoBehaviour:
   enemyCode: 12
   size: 1
   CanDetectPlayer: 1
+  IsDevice: 0
   TooltipsPrefab: {fileID: 1652133031232168661, guid: 9194e1666b4b1db4b8a691a7e38af9ef, type: 3}
   TooltipsHoldtime: 6
   Description: "The Sudaram is the shroud of the dead. Once gaunt from hunger, it

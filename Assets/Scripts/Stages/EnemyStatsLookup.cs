@@ -204,8 +204,9 @@ public static class EnemyStatsLookup
             case 13:
                 if (enemy as HibernatorKnight)
                 {
-                    enemy.bDef += 40;
-                    enemy.bRes += 40;
+                    enemy.mHealth -= 50;
+                    enemy.bDef += 50;
+                    enemy.bRes += 50;
                     hasChanged = true;
                 }
                 else if (enemy is Sudaram su12)

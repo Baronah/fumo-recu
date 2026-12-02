@@ -111,6 +111,7 @@ public struct UpgradeData
     public SkillType skillType;
     public string name;
     public Sprite icon;
+    public Sprite simplifiedIcon;
     public string description;
     public float[] values;
     public string shortDescription;

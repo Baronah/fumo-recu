@@ -17,9 +17,10 @@ MonoBehaviour:
     skillType: 0
     name: Arts Unit - Winged Steps
     icon: {fileID: 21300000, guid: 8ff847c2757c3d64da036cc4cadb8758, type: 3}
-    description: <color=#ffd61f>ASPD +20</color>. Landing an attack grants <color=#00ffbf>25%
-      MSPD</color> over 3 seconds. While in effect, trigger it again increases it
-      strength by <color=#00ffbf>5%</color>.
+    simplifiedIcon: {fileID: 21300000, guid: 767405592f29a004fb13e9c84fdb0fc2, type: 3}
+    description: <aspd>ASPD +20</aspd>. Landing an attack grants <mspd>25% MSPD</mspd>
+      over 3 seconds. While in effect, trigger it again increases it strength by
+      <mspd>5%</mspd>.
     values:
     - 20
     - 25
@@ -31,21 +32,22 @@ MonoBehaviour:
     skillType: 0
     name: Arts Unit - Wind Beneath Blade
     icon: {fileID: 21300000, guid: 3acc437748b7dca488f929cd17e9c7b2, type: 3}
-    description: <color=#00ffbf>MSPD +10%</color>, gains <color=#ffd61f>+7 ASPD</color>
-      for every <color=#00ffbf>10% bonus MSPD</color>.
+    simplifiedIcon: {fileID: 21300000, guid: b2173e9fd983d9e4191a95c574e46784, type: 3}
+    description: <mspd>MSPD +10%</mspd>, gains <aspd>+7 ASPD</aspd> for every <mspd>10%
+      bonus MSPD</mspd>.
     values:
     - 10
-    - 7
-    - 10
+    - 0.7
     shortDescription: MSPD +10%, gains bonus ASPD based on bonus MSPD.
   - skillName: 3
     skillType: 0
     name: Arts Unit - Flows of Ideas
     icon: {fileID: 21300000, guid: 174110524dff5154fb126f4fa3e5aac4, type: 3}
-    description: While standing still, recharges your special skill's CD by <color=#ff9717>4%
-      amount</color> every second. While moving, recharges your ultimate's CD by
-      <color=#ff9717>2% amount</color> every second. Continuously trigger the same
-      effect enhances it by 50% amount, stacks up to 3 times.
+    simplifiedIcon: {fileID: 21300000, guid: 293703a78d3b8644fae8813e789e107d, type: 3}
+    description: While standing still, recharges your special skill's CD by <val>4%
+      amount</val> every second. While moving, recharges your ultimate's CD by <val>2%
+      amount</val> every second. Continuously trigger the same effect enhances it
+      by <val>50%</val>, stacks up to <time>3 times</time>.
     values:
     - 0.04
     - 0.02
@@ -57,8 +59,9 @@ MonoBehaviour:
     skillType: 0
     name: Mint-flavor Gum
     icon: {fileID: 21300000, guid: 2c281a77db05ec54e8b0933b20ebfde7, type: 3}
-    description: Upon entering the field, restores <color=green>30% missing HP</color>
-      and gains <color=#ff4545>+100% ATK</color> over 5 seconds.
+    simplifiedIcon: {fileID: 21300000, guid: 68d07f445eb18924486b870f61eadac0, type: 3}
+    description: Upon entering the field, restores <hp>30% missing HP</hp> and gains
+      <atk>+100% ATK</atk> over 5 seconds.
     values:
     - 0.3
     - 100
@@ -69,9 +72,10 @@ MonoBehaviour:
     skillType: 0
     name: Mint-color Firework
     icon: {fileID: 21300000, guid: ff53dae341c668d4599a9547d8ee68bf, type: 3}
+    simplifiedIcon: {fileID: 21300000, guid: 627c5ce4a0a70c04f89ea6629c4d5f8a, type: 3}
     description: Upon entering the field, your unit immediately casts their special
       skill once with no cool-down. Within 5 seconds after your special skill goes
-      into cool-down for the first time, it recharges <color=#ff9717>300% faster</color>.
+      into cool-down for the first time, it recharges <val>300% faster</val>.
     values:
     - 5
     - 3
@@ -82,8 +86,9 @@ MonoBehaviour:
     skillType: 0
     name: Mint-fragrance Extract
     icon: {fileID: 21300000, guid: a813fbc589658914f86fa56c3c40e194, type: 3}
-    description: Upon entering the field, gains <color=#00ffbf>+50% MSPD</color>.
-      Effect is removed upon taking damage.
+    simplifiedIcon: {fileID: 21300000, guid: 42983d84eec39f9469515ff4d6bf369f, type: 3}
+    description: Upon entering the field, gains <mspd>+50% MSPD</mspd>. Effect is
+      removed upon taking damage.
     values:
     - 50
     shortDescription: Upon entering the field, gains bonus MSPD until damage is taken.
@@ -91,9 +96,10 @@ MonoBehaviour:
     skillType: 0
     name: Equipment - Claw
     icon: {fileID: 21300000, guid: 435d461e4ddf2ad479a85456745037aa, type: 3}
-    description: Attacks ignore <color=#ff4545>20% DEF</color> and deal increased
-      damage based on the target's missing health (maximum bonus reaches at <color=red>+50%
-      damage</color>).
+    simplifiedIcon: {fileID: 21300000, guid: f89df3a1d7d2d04488ba087d59c65cbd, type: 3}
+    description: Attacks ignore <atk>20% DEF</atk> and deal increased damage based
+      on the target's missing health (maximum bonus reaches at <dmg>+50% damage</dmg>
+      when the target has below <hp>30% HP</hp>).
     values:
     - 20
     - 0.5
@@ -104,21 +110,23 @@ MonoBehaviour:
     skillType: 0
     name: Equipment - Scope
     icon: {fileID: 21300000, guid: 363f007670c4fde40a36ff370e0bbad3, type: 3}
-    description: <color=#ff00ff>Attack range +20%</color>, attacks deal increase
-      damage based on how far you are from the target (maximum bonus reaches at <color=red>+50%
-      damage</color>).
+    simplifiedIcon: {fileID: 21300000, guid: 4b4505fce22b6fa44840427131b28b4c, type: 3}
+    description: <arng>Attack range +20%</arng>, attacks deal increase damage based
+      on how far you are from the target (maximum bonus reaches at <dmg>+50% damage</dmg>
+      when the distance is over <arng>100% of self attack range</arng>, or 1000 units).
     values:
     - 0.2
     - 0.5
-    - 1.2
+    - 1
     shortDescription: Range increases, deal increase damage based on how far you
       are from the target.
   - skillName: 10
     skillType: 0
     name: Equipment - Provisions
     icon: {fileID: 21300000, guid: 711b8036db6ed0441be5fb2501ba4ea1, type: 3}
-    description: <color=green>Max HP +50</color>, recovers 1% max HP plus 2% missing
-      HP every second.
+    simplifiedIcon: {fileID: 21300000, guid: e8b7688a73b011647b5f9baa6090aa72, type: 3}
+    description: <hp>Max HP +50</hp>, recovers 1% max HP plus 2% missing HP every
+      second.
     values:
     - 50
     - 0.01
@@ -129,7 +137,9 @@ MonoBehaviour:
     skillType: 0
     name: Equipment - Radio
     icon: {fileID: 21300000, guid: 8870bac2f99088b40ad1157ffc765c25, type: 3}
-    description: Swap max charge +1. For every charged swap, swap charge speed <color=#ff9717>+15%r</color>.
+    simplifiedIcon: {fileID: 21300000, guid: 9d2a266a6161e5a4dae0f1f7a272a4e7, type: 3}
+    description: <val>Swap max charge +1</val>. For every charged swap, swap charge
+      speed <val>+15%r</val>.
     values:
     - 1
     - 0.15
@@ -138,37 +148,38 @@ MonoBehaviour:
     skillType: 0
     name: Victory Rewind - Spirit
     icon: {fileID: 21300000, guid: d45b0034452a4054d93629d7b5cb6147, type: 3}
-    description: After defeating an enemy, gains <color=#ff4545>+50% ATK</color>
-      and <color=#00ffbf>+50% MSPD</color> that decay over 5 seconds. Every enemy
-      defeated increases the amount by <color=yellow>5%</color>, stacks up to <color=#5b7ccf>10
-      times</color>.
+    simplifiedIcon: {fileID: 21300000, guid: 9d4cdb6aca2de804f96676205acee3ff, type: 3}
+    description: After defeating an enemy, gains <atk>+50% ATK</atk> and <mspd>+50%
+      MSPD</mspd> that decay over <time>5 seconds</time>. Every enemy defeated increases
+      the amount by <val>5%</val>, stacks up to 10 times.
     values:
     - 50
     - 5
     - 5
-    - 100
+    - 10
     shortDescription: Gains a decaying ATK and MSPD buff after defeating an enemy,
       increases for every enemy defeated.
   - skillName: 26
     skillType: 0
     name: Victory Rewind - Excitement
     icon: {fileID: 21300000, guid: d9d98376c437b2649a69f94c68546e89, type: 3}
+    simplifiedIcon: {fileID: 21300000, guid: 25b8c5ac8d2697e47b84d68f684a865c, type: 3}
     description: After defeating an enemy, your special's current CD is shortened
-      by <color=#ff9717>30%</color>. Every enemy defeated increases the amount by
-      <color=yellow>7%</color>, stacks up to <color=#5b7ccf>10 times</color>.
+      by <val>30%</val>. Every enemy defeated increases the amount by <val>7%</val>,
+      stacks up to 10 times.
     values:
     - 0.3
     - 0.07
-    - 1
+    - 10
     shortDescription: Refunds a portion of current special's CD after defeating an
       enemy, increases for every enemy defeated.
   - skillName: 33
     skillType: 0
     name: Book that can Bite
     icon: {fileID: 21300000, guid: ebd7e4312140c2b4a9019cc81c2da936, type: 3}
-    description: When HP is above 85%, gains <color=#ff4545>+30% ATK</color> and
-      <color=#ffd61f>+20 ASPD</color>. At max HP, when dealing damage, deals an extra
-      <color=#b1b1b1>10% true damage</color>.
+    simplifiedIcon: {fileID: 21300000, guid: dc0d3dd8d5eb4614fa90985185554a7d, type: 3}
+    description: When HP is above 85%, gains <atk>+30% ATK</atk> and <aspd>+20 ASPD</aspd>.
+      At max HP, when dealing damage, deals an extra <color=#b1b1b1>10% true damage</color>.
     values:
     - 0.85
     - 30
@@ -180,8 +191,9 @@ MonoBehaviour:
     skillType: 0
     name: Attention-holding Device
     icon: {fileID: 21300000, guid: 021f9f5df15e7374497bf5bd40ce4082, type: 3}
-    description: When HP is below 60%, gains <color=yellow>+30 DEF</color> and <color=#00ffff>+20
-      RES</color>. At below 30%, additional gains <color=red>50% life-steal</color>.
+    simplifiedIcon: {fileID: 21300000, guid: 76722bb5ddc70774ebd9a9c73a7a4a83, type: 3}
+    description: When HP is below 60%, gains <def>+30 DEF</def> and <res>+20 RES</res>.
+      At below 30%, additional gains <color=red>50% life-steal</color>.
     values:
     - 0.6
     - 30
@@ -194,9 +206,10 @@ MonoBehaviour:
     skillType: 0
     name: Bug Spray
     icon: {fileID: 21300000, guid: 10976b2fd93644d439e79fcc9eb4f6ee, type: 3}
-    description: Swapping releases a smoke zone that lasts 5 seconds, dealing <color=#ff00ff>15
-      + 2% max health magical damage</color> every second to all enemies inside while
-      presents. Damage ramps down over the duration.
+    simplifiedIcon: {fileID: 21300000, guid: 8c9b7e19e452cda46af6aad5f28ac370, type: 3}
+    description: Swapping releases a smoke zone that lasts <time>5 seconds</time>,
+      dealing <art>15 + 2% max health magical damage</art> every second to all enemies
+      inside while presents. Damage ramps down over the duration.
     values:
     - 5
     - 15
@@ -208,6 +221,7 @@ MonoBehaviour:
     skillType: 0
     name: Pepper Spray
     icon: {fileID: 21300000, guid: 3e4bf366f47230245b67df35e42bea9e, type: 3}
+    simplifiedIcon: {fileID: 21300000, guid: da1eb389fe89a58439023734868f66e2, type: 3}
     description: Swapping releases a smoke zone that lasts 5 seconds, causing <color=yellow>blindness</color>
       to all enemies inside while presents. 'Blinded' enemies become unable to attack
       and detect.
@@ -219,8 +233,9 @@ MonoBehaviour:
     skillType: 0
     name: '''Fumo Recu'' - Phalanx'
     icon: {fileID: 21300000, guid: 3287741a85ba2994c9a8cbd8ba4d2786, type: 3}
-    description: While you are within 1000 radius around the Mint Fumo, gain <color=yellow>+215%
-      DEF</color> and <color=#00ffff>+25 RES</color>.
+    simplifiedIcon: {fileID: 21300000, guid: ee8a01269ad3fc040b09be752bf69898, type: 3}
+    description: While you are within 1000 radius around the Mint Fumo, gain <def>+215%
+      DEF</def> and <res>+25 RES</res>.
     values:
     - 1000
     - 215
@@ -231,9 +246,10 @@ MonoBehaviour:
     skillType: 0
     name: '''Fumo Recu'' - Wind''s Whisper'
     icon: {fileID: 21300000, guid: 7162d5676d9660e42857cfff3159370a, type: 3}
-    description: 'While you are 1000 radius around the Mint Fumo: Every <color=yellow>5.2
-      seconds</color>, Mint casts arts on all enemies within said area, dealing <color=#ff00ff>50
-      magical damage</color> and <color=#2985FF>pushing</color> them away from her.'
+    simplifiedIcon: {fileID: 21300000, guid: ee8a01269ad3fc040b09be752bf69898, type: 3}
+    description: 'While you are 1000 radius around the Mint Fumo: <time>Every 5.2
+      seconds</time>, Mint casts arts on all enemies within said area, dealing <art>50
+      magical damage</art> and <shift>pushing</shift> them away from her.'
     values:
     - 1000
     - 5.2
@@ -243,18 +259,19 @@ MonoBehaviour:
     skillType: 0
     name: Geologist - Observe
     icon: {fileID: 21300000, guid: 30a490b0571f8bd4d892f0e775f14e3d, type: 3}
-    description: Your ultimate skill <color=yellow>charges 40% faster</color> while
-      standing on an environmental tile.
+    simplifiedIcon: {fileID: 21300000, guid: 96c769b59da4bb445b82dd9c6f8f62ae, type: 3}
+    description: Your ultimate skill <val>recharges 50% faster</val> while standing
+      on an environmental tile.
     values:
-    - 0.4
+    - 0.5
     shortDescription: Your ultimate skill chargesfaster while standing on an environmental
       tile.
   - skillName: 5
     skillType: 0
     name: Geologist - Study
     icon: {fileID: 21300000, guid: c646d536fbd921540aaa5a40242bf9e2, type: 3}
-    description: Gains <color=#ff4545>+50% ATK</color> while standing on an environmental
-      tile.
+    simplifiedIcon: {fileID: 21300000, guid: 3138246286f783f40ac8d8761f2bbdb2, type: 3}
+    description: Gains <atk>+50% ATK</atk> while standing on an environmental tile.
     values:
     - 50
     shortDescription: Gains increased ATK while standing on an environmental tile.
@@ -262,7 +279,8 @@ MonoBehaviour:
     skillType: 0
     name: Geologist - Explore
     icon: {fileID: 21300000, guid: c0dc4ea12f7eb2849802576b01aa2770, type: 3}
-    description: Gains <color=#00ffbf>+50% MSPD</color> while standing on an environmental
+    simplifiedIcon: {fileID: 21300000, guid: 3cbc61150e8179245a3a28258d371f3c, type: 3}
+    description: Gains <mspd>+50% MSPD</mspd> while standing on an environmental
       tile.
     values:
     - 50
@@ -271,14 +289,15 @@ MonoBehaviour:
     skillType: 0
     name: Clockwork Engine
     icon: {fileID: 21300000, guid: 689151e463c3d004bbc17f54e61105c8, type: 3}
-    description: After using the special ability, gains <color=#00ffbf>+100% MSPD</color>
-      for 1 seconds. Every time this effect is activated, its duration extends by
-      <color=yellow>0.5 seconds</color> (maximum duration is 3 seconds).
+    simplifiedIcon: {fileID: 21300000, guid: 5aa8eac9bbbb7504298fbfa20a8ac7c0, type: 3}
+    description: After using the special ability, gains <mspd>+100% MSPD</mspd> for
+      1 seconds. Every time this effect is activated, its duration extends by <time>0.5
+      seconds</time> (maximum duration is 3 seconds).
     values:
     - 100
     - 1
     - 0.5
-    - 3
+    - 4
     shortDescription: After using the special ability, gains greatly increased MSPD
       for 1 seconds. Every time this effect is activated, its duration extends (has
       a limit).
@@ -286,10 +305,11 @@ MonoBehaviour:
     skillType: 0
     name: Lever Engine
     icon: {fileID: 21300000, guid: cefe144c9c0ef1b409cfc73011a65bbf, type: 3}
-    description: Upon using the ultimate ability, releases a shockwave that <color=#2985FF>pushes</color>
-      enemies around you away and inflicts <color=yellow>a decaying slow</color>.
-      Afterwards, gains +25% <color=#ff4545>ATK</color>, <color=#ffd61f>ASPD</color>
-      and <color=#00ffbf>MSPD</color> that decay over 5 seconds.
+    simplifiedIcon: {fileID: 21300000, guid: 2b042a8aa7c0d50409c0dd735b606044, type: 3}
+    description: Upon using the ultimate ability, releases a shockwave that <shift>pushes</shift>
+      enemies around you away and inflicts <def>a decaying slow</def>. Afterwards,
+      gains +25% <atk>ATK</atk>, <mspd>ASPD</mspd> and <mspd>MSPD</mspd> that decay
+      over 5 seconds.
     values:
     - 25
     - 5
@@ -301,13 +321,14 @@ MonoBehaviour:
     skillType: 0
     name: Very Heavy Blade
     icon: {fileID: 21300000, guid: 8860e39fa1ddcc144abdae4ba1b80052, type: 3}
+    simplifiedIcon: {fileID: 21300000, guid: 368d9eb83c5a843428438fbc3311d5ff, type: 3}
     description: <color=#5b7ccf>ASPD -25</color>, <color=#ff4545>ATK +40%</color>.
       While not attacking, the next attack gains gradually increased damage, up to
-      <color=#ff4545>+250%</color> after 10 seconds (resets upon attacking).
+      <dmg>+300%</dmg> after 10 seconds (resets upon attacking).
     values:
     - 25
     - 0.4
-    - 2.5
+    - 3
     - 10
     shortDescription: Gradually charges up for a much stronger attack when not attacking
       (resets upon attacking).
@@ -315,23 +336,24 @@ MonoBehaviour:
     skillType: 0
     name: High-performance Defroster
     icon: {fileID: 21300000, guid: c565ffcdb93483f48b3183134ce5ce2a, type: 3}
+    simplifiedIcon: {fileID: 21300000, guid: 732cc71b2e53fad478fa36bbf558d231, type: 3}
     description: Damaging frozen targets instantly <color=#5b7ccf>ends its effect</color>
       to deal bonus true damage equals to <color=#b1b1b1>10% of the target max HP</color>.
-      Deals additional <color=red>80% ATK adaptive damage</color> for every freeze
-      remaining second (cap at <color=red>400% base ATK</color>).
+      Deals additional <atk>80% ATK adaptive damage</atk> for every freeze remaining
+      second (cap at <atk>500% base ATK</atk>).
     values:
     - 0.1
     - 0.8
-    - 4
+    - 5
     shortDescription: Damaging frozen targets instantly ends its effect to deal bonus
       true damage, increasing by the freeze's remaining duration.
   - skillName: 58
     skillType: 0
     name: Certain Fate
     icon: {fileID: 21300000, guid: 5118dd906b185484a82ad3d4940f910b, type: 3}
-    description: <color=#2985FF>Weight level +1</color>. Enemies that are being shifted
-      by self will also take <color=#ff00ff>magical damage</color> proportional to
-      distance travel.
+    simplifiedIcon: {fileID: 21300000, guid: 3fc3b64198e1f7c4abb3727da1a1fb27, type: 3}
+    description: <weight>Weight level +1</weight>. Enemies that are being shifted
+      by self will also take <art>magical damage</art> proportional to distance travel.
     values:
     - 1
     shortDescription: Weight level +1. Enemies that are being shifted by self will
@@ -340,9 +362,10 @@ MonoBehaviour:
     skillType: 0
     name: Bubble-making Arts Unit
     icon: {fileID: 21300000, guid: 17611692e2e76b04aaafdee232149236, type: 3}
-    description: The first attack against an enemy deals additional <color=#ff00ff>10%
-      ATK as magical damage</color> and <color=#2962ff>levitates</color> them for
-      2.5 seconds (can not act, and weight becomes 0).
+    simplifiedIcon: {fileID: 21300000, guid: 02fe2964f7e18254d8f5d1c84e367be6, type: 3}
+    description: Damaging an enemy for the first time deals additional <art>10% ATK
+      as magical damage</art> and <color=#2962ff>levitates</color> them for 2.5 seconds
+      (can not act, and weight becomes 0).
     values:
     - 0.1
     - 2.5
@@ -352,10 +375,11 @@ MonoBehaviour:
     skillType: 0
     name: Hair Ribbon
     icon: {fileID: 21300000, guid: 5626f705e5a9b5e448ee7bc4c56eb8fb, type: 3}
-    description: Your starting character gains <color=#ff4545>+30% ATK</color>. If
-      the character is melee, <color=#ff9717>special's CD -10%</color> and gains
-      <color=green>+15% max HP</color>. If the character is ranged, <color=#ff9717>ultimate's
-      CD -10%</color> and gains <color=#00ffbf>+20% MSPD</color>.
+    simplifiedIcon: {fileID: 21300000, guid: 4140733def4fe6142bfe46062fc150c9, type: 3}
+    description: Your starting character gains <atk>+30% ATK</atk>. If the character
+      is melee, <color=#ff9717>special's CD -10%</color> and gains <hp>+15% max HP</hp>.
+      If the character is ranged, <color=#ff9717>ultimate's CD -10%</color> and gains
+      <mspd>+20% MSPD</mspd>.
     values:
     - 0.3
     - 0.15
@@ -368,8 +392,9 @@ MonoBehaviour:
     skillType: 0
     name: Amulet
     icon: {fileID: 21300000, guid: 8834bd4bd01e3fb4e9329539af1fec9f, type: 3}
-    description: The first time HP reaches 0, immediately <color=green>restores 52%
-      max HP</color>, refreshes all special and skill's CDs and stores a swap charge.
+    simplifiedIcon: {fileID: 21300000, guid: 77b7f95852b0b2448a7d968dc002d92b, type: 3}
+    description: The first time HP reaches 0, immediately <hp>restores 52% max HP</hp>,
+      refreshes all special and skill's CDs and stores a swap charge.
     values:
     - 0.52
     - 1.52
@@ -379,6 +404,7 @@ MonoBehaviour:
     skillType: 0
     name: Neatly tied knot
     icon: {fileID: 21300000, guid: aa0c41ec6ffd25b49966408413738c0c, type: 3}
+    simplifiedIcon: {fileID: 21300000, guid: 86d7751b5f266154f910c247db805dfb, type: 3}
     description: The first time you cast special or ultimate skill of a character,
       forms a vow with it. Afterwards, that skill has <color=#ff9717>reduced cool-down</color>,
       <color=#00ff00>enhanced effects</color> and grants you bonus attributes, <color=#5b7ccf>but
@@ -391,10 +417,11 @@ MonoBehaviour:
     skillType: 0
     name: A nice-looking piece of rock
     icon: {fileID: 21300000, guid: d605b07909e103840ba5150de8928cb4, type: 3}
-    description: Gains a 5.2% buff in <color=green>HP</color>, <color=#ff4545>ATK</color>
-      and <color=#00ffbf>MSPD</color>. Upon entering the field, grants your character
-      <color=#ff00ff>a random INVENTIO upgrade</color>. Upgrades granted this way
-      are not affected by mutual exclusives, but will not overlap with chosen ones.
+    simplifiedIcon: {fileID: 21300000, guid: c6fc61b0c292a56489c3d93cf4d5bef0, type: 3}
+    description: Gains a 5.2% buff in <hp>HP</hp>, <atk>ATK</atk> and <mspd>MSPD</mspd>.
+      Upon entering the field, grants your character <art>a random INVENTIO upgrade</art>.
+      Upgrades granted this way are not affected by mutual exclusives, but will not
+      overlap with chosen ones.
     values:
     - 0.052
     shortDescription: Gains increased HP, ATK and MSPD. Upon entering the field,
@@ -403,7 +430,8 @@ MonoBehaviour:
   - skillName: 11
     skillType: 1
     name: Gently Weeps
-    icon: {fileID: 21300000, guid: 024d7d6b4b31d5b45bf442ea0fc20015, type: 3}
+    icon: {fileID: 21300000, guid: 126b98068e57fda46b78f2ee927c2373, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: During the duration of 'Evasion', coming into contact with an enemy
       <color=#00ffe1>extends the dash</color> and slows the collided enemies for
       <color=yellow>3 seconds</color>. If the dash is extended at least once, the
@@ -417,11 +445,11 @@ MonoBehaviour:
   - skillName: 12
     skillType: 1
     name: Wind's Elegy
-    icon: {fileID: 21300000, guid: 126b98068e57fda46b78f2ee927c2373, type: 3}
+    icon: {fileID: 21300000, guid: 024d7d6b4b31d5b45bf442ea0fc20015, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: During the duration of 'Evasion', enemies coming into contact with
-      self takes physical damage equal to <color=#ff4545>100% ATK + 30% MSPD</color>,
-      stunned for 1 second and are <color=#2985FF>pushed</color> alongside with the
-      dash.
+      self takes physical damage equal to <dmg>100% ATK + 30% MSPD</dmg>, stunned
+      for 1 second and are <shift>pushed</shift> alongside with the dash.
     values:
     - 1
     - 0.3
@@ -432,6 +460,7 @@ MonoBehaviour:
     skillType: 1
     name: Rewinding Breeze
     icon: {fileID: 21300000, guid: f4235cec132afb24fb664ecc48dd6792, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: During the duration of 'Evasion', <color=yellow>reflects all incoming
       attacks</color> toward self to nearby enemies. Reflected projectiles instead
       will be sent back to the attacker. The first successful reflection also heals
@@ -445,6 +474,7 @@ MonoBehaviour:
     skillType: 1
     name: '''Yesterday Once More'''
     icon: {fileID: 21300000, guid: 9c81c296a0775ae49b875c1262272b00, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: After using 'Evasion', leaves behind an afterimage that lasts <color=#5b7ccf>3
       seconds</color>. During this period, 'Evasion' can be recast once to <color=yellow>teleport</color>
       you back to the afterimage's location.
@@ -456,10 +486,11 @@ MonoBehaviour:
     skillType: 1
     name: '''Black Flash'''
     icon: {fileID: 21300000, guid: 2b7026ac81f6dc84db7eb9f2d5b5e0d9, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: Successfully landing an attack while using 'Evasion' increases its
-      damage to <color=#ff4545>250%</color> and grants you <color=#ff4545>100% ATK</color>
-      that decays over 7 seconds. After the first activation, permanently gains <color=#ff4545>+20%
-      ATK</color> and the damage now also <color=#ff4545>ignores 60% DEF</color>.
+      damage to <dmg>250%</dmg> and grants you <atk>+100% ATK</atk> that decays over
+      7 seconds. After the first activation, permanently gains <color=#ff4545>+20%
+      ATK</color> and the damage now also <dmg>ignores 60% DEF</dmg>.
     values:
     - 2.5
     - 100
@@ -472,8 +503,9 @@ MonoBehaviour:
     skillType: 1
     name: Thermodynamic
     icon: {fileID: 21300000, guid: b3f785573cde67d4c9b4a7e4b887b60e, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: Every enemy hit by 'Zeropoint Burst' <color=yellow>refunds</color>
-      its cool-down by <color=#ff9717>15%</color>.
+      its cool-down by <val>15%</val>.
     values:
     - 0.15
     shortDescription: Every enemy hit by 'Zeropoint Burst' shortens its current cool-down.
@@ -481,6 +513,7 @@ MonoBehaviour:
     skillType: 1
     name: Superconduct
     icon: {fileID: 21300000, guid: 6408e44bc4e60c1418e6ff3758760020, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: Enemies frozen by 'Zeropoint Burst' also have <color=#5b7ccf>-50%
       DEF and RES</color> for equivalent duration.
     values:
@@ -491,6 +524,7 @@ MonoBehaviour:
     skillType: 1
     name: Cryopump
     icon: {fileID: 21300000, guid: 3f1ad36f3c7fd004384a2363f2bd191c, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: '''Zeropoint Burst'' <color=#00ffff>marks</color> all enemies hit.
       After a 2 seconds delay, marked enemies create an extra ''Zeropoint Burst''
       around them, whose maximum freeze duration equals to the current freeze duration
@@ -503,6 +537,7 @@ MonoBehaviour:
     skillType: 1
     name: Absolute Zero
     icon: {fileID: 21300000, guid: ffb4ba5c202198c4a8454e610df58a68, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: '''Zeropoint Burst'' can be <color=yellow>maintained</color> by
       holding down the cast key for up to <color=#5b7ccf>5 more seconds</color>.
       Self can not act while maintaining the skill.'
@@ -514,8 +549,9 @@ MonoBehaviour:
     skillType: 1
     name: Windblows up North
     icon: {fileID: 21300000, guid: 9d8e3614f9fe5af48ae0785cd60f1f9d, type: 3}
-    description: '''Zeropoint Burst'' now <color=#2985FF>pushes</color> nearby enemies
-      to the rear of self attack range.'
+    simplifiedIcon: {fileID: 0}
+    description: '''Zeropoint Burst'' now <shift>pushes</shift> nearby enemies to
+      the rear of self attack range.'
     values: []
     shortDescription: '''Zeropoint Burst'' pushes nearby enemies to the rear of self
       attack range.'
@@ -523,14 +559,16 @@ MonoBehaviour:
     skillType: 1
     name: Windblows down South
     icon: {fileID: 21300000, guid: 3bf80d50692c4614fb4c83c34649d1b7, type: 3}
-    description: '''Zeropoint Burst'' now <color=#2985FF>pulls</color> faraway enemies
-      close to self.'
+    simplifiedIcon: {fileID: 0}
+    description: '''Zeropoint Burst'' now <shift>pulls</shift> faraway enemies close
+      to self.'
     values: []
     shortDescription: '''Zeropoint Burst'' pulls faraway enemies close to self.'
   - skillName: 27
     skillType: 1
     name: Der Ring des Nibelungen
     icon: {fileID: 21300000, guid: 26cf4718f4fa65d4186312b6f1f0ae66, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: '''Der Tag Neight Sich'' fires 2 extra waves of projectiles.'
     values: []
     shortDescription: '''Der Tag Neight Sich'' fires 2 extra waves of projectiles.'
@@ -538,23 +576,25 @@ MonoBehaviour:
     skillType: 1
     name: Carmina Burana
     icon: {fileID: 21300000, guid: 41f54d87c0b588b4c95fc24d1710cb59, type: 3}
-    description: '''Der Tag Neight Sich'' <color=#ff00ff>locks-on to</color> the
-      nearest enemy within attack range. While locking on to a target, all bullets
-      will <color=yellow>home toward them</color>, but its damage ramps down overtime
-      (to a minium of <color=#5b7ccf>30% of the base damage</color>).'
+    simplifiedIcon: {fileID: 0}
+    description: '''Der Tag Neight Sich'' <art>locks-on to</art> the nearest enemy
+      within attack range. While locking on to a target, all bullets will <color=yellow>home
+      toward them</color>, but its damage ramps down overtime (to a minium of <color=#5b7ccf>35%
+      of the base damage</color>).'
     values:
     - 0.01
-    - 0.3
+    - 0.35
     shortDescription: '''Der Tag Neight Sich'' homes all its bullets toward the nearest
       enemy within range.'
   - skillName: 39
     skillType: 1
     name: Ein deutsches Requiem
     icon: {fileID: 21300000, guid: dbd1f406c62685844bd7516c0c84279a, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: Defeating an enemy during the duration of 'Der Tag Neight Sich'
       <color=yellow>creates another wave of projectiles</color> starting at their
-      position. These extra waves can trigger up to <color=#5b7ccf>3 times</color>,
-      and last up to <color=#5b7ccf>2 seconds</color>.
+      position. These extra waves can trigger up to <val>3 times</val>, and last
+      up to <time>2 seconds</time>.
     values:
     - 2
     - 3
@@ -564,18 +604,19 @@ MonoBehaviour:
     skillType: 1
     name: Moonlight Sonata
     icon: {fileID: 21300000, guid: 3c096a4f41cab8a4b9eed2bd9f2497fb, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: While 'Der Tag Neight Sich' is active, swapping or cancelling it
       will leave behind a phantom that <color=yellow>maintains the skill</color>
-      for the remaining duration. The phantom inherits <color=#ff4545>50% of self
-      ATK</color>.
+      for the remaining duration. The phantom inherits <dmg>60% of self ATK</dmg>.
     values:
-    - 0.5
+    - 0.6
     shortDescription: While 'Der Tag Neight Sich' is active, swap or cancel it will
       leave behind a phantom that maintains the skill for the remaining duration.
   - skillName: 51
     skillType: 1
     name: "F\xFCr Elise"
     icon: {fileID: 21300000, guid: c5faa801b8f2d8e4d959b62663845c33, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: Cancelling 'Der Tag Neight Sich' <color=yellow>refunds</color> a
       portion of its cool-down based on the remaining duration, up to <color=yellow>80%</color>
       within <color=#5b7ccf>the first 1 seconds</color>.
@@ -590,6 +631,7 @@ MonoBehaviour:
     skillType: 1
     name: '''Field Researcher'''
     icon: {fileID: 21300000, guid: da3d53da0e05a144fb8207d81f5b1ed5, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: 'For ranged player: Self''s projectiles <color=yellow>ricochet</color>
       upon hitting the target (triggers up to <color=#5b7ccf>5 times</color>). When
       a projectile comes into contact with an environmental tile, it <color=yellow>carries
@@ -602,9 +644,10 @@ MonoBehaviour:
     skillType: 1
     name: Easter
     icon: {fileID: 21300000, guid: 99043af907b80ce4f8ce5a399999faf2, type: 3}
-    description: While 'Juggernaut' is active, receiving damage <color=green>recovers
-      2% max HP</color> and extends its duration by <color=yellow>0.75 seconds</color>,
-      up to a total bonus of <color=#5b7ccf>100% base duration</color>.
+    simplifiedIcon: {fileID: 0}
+    description: While 'Juggernaut' is active, receiving damage <hp>recovers 2% max
+      HP</hp> and extends its duration by <time>0.75 seconds</time>, up to a total
+      bonus of <color=#5b7ccf>100% base duration</color>.
     values:
     - 0.75
     - 0.02
@@ -614,9 +657,10 @@ MonoBehaviour:
     skillType: 1
     name: Eternal Sunshine
     icon: {fileID: 21300000, guid: ef6afd3c49cdf9c47829dc973a2c5f69, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: While 'Juggernaut' is active, a fire ring is created around you,
-      dealing <color=#ff4545>34% ATK</color> as physical damage every second and
-      inflicts a stacking <color=#5b7ccf>-15% DEF</color> to nearby enemy every second.
+      dealing <dmg>34% ATK as physical damage</dmg> every second and inflicts a stacking
+      <color=#5b7ccf>-15% DEF</color> to nearby enemy.
     values:
     - 0.34
     - 15
@@ -626,8 +670,9 @@ MonoBehaviour:
     skillType: 1
     name: Swirling Vortex
     icon: {fileID: 21300000, guid: 00c3b1a25ae04174eb6090bfd3664359, type: 3}
-    description: While 'Juggernaut' is active, nearby enemies have <color=#5b7ccf>-33%
-      MSPD and ASPD</color>, and are continuously <color=#2985FF>pulled toward self</color>.
+    simplifiedIcon: {fileID: 0}
+    description: While 'Juggernaut' is active, nearby enemies have <def>-33% MSPD
+      and ASPD</def>, and are continuously <shift>pulled toward self</shift>.
     values:
     - 33
     - 33
@@ -637,6 +682,7 @@ MonoBehaviour:
     skillType: 1
     name: Caterpillar
     icon: {fileID: 21300000, guid: fde87ac5e622db54ebe3a462f2fb4097, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: While 'Juggernaut' is active, damage taken is stored. After 'Juggernaut'
       ends or upon swapping it's active, deals <color=#ff4545>physical damage</color>
       equal to <color=#b1b1b1>20% max HP + 80% stored damage</color> to all nearby
@@ -650,8 +696,9 @@ MonoBehaviour:
       or upon swapping.'
   - skillName: 41
     skillType: 1
-    name: Opera Glasses
+    name: Resonance
     icon: {fileID: 21300000, guid: 055279cfa8327ff4c849220545fd252a, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: Swapping for the first time during the duration of 'Juggernaut'
       <color=yellow>retains its effect</color>, and <color=yellow>resets its duration</color>.
     values: []
@@ -661,10 +708,11 @@ MonoBehaviour:
     skillType: 1
     name: '''Beyond the Night'''
     icon: {fileID: 21300000, guid: 0ab3707e34b172a4abaff35176ce0ea6, type: 3}
-    description: Upon 'Juggernaut' activation, <color=yellow>removes all aggro</color>
+    simplifiedIcon: {fileID: 0}
+    description: Upon 'Juggernaut' activation, <def>temporarily removes all aggro</def>
       from enemies to self. While 'Juggernaut' is active, <color=#5b7ccf>ATK becomes
       0</color>, but renders self to become <color=#b1b1b1>'Invisible'</color> throughout
-      the duration and grants <color=#00ffbf>increased MSPD</color>.
+      the duration and grants <mspd>increased MSPD</mspd>.
     values:
     - 0.25
     shortDescription: '''Juggernaut'' now grants stealth and increased MSPD, but
@@ -673,12 +721,13 @@ MonoBehaviour:
     skillType: 1
     name: '''Anthem of the Wind'''
     icon: {fileID: 21300000, guid: 64998e7a6b4e0524b854a0698225c6af, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: 'For melee player: Every attack land shortens the cool-down of ''Evasion''
-      by <color=#ff9717>0.75 seconds</color>, every ''Evasion'' usage shortens the
-      cool-down of ''Juggernaut'' by <color=#ff9717>4 seconds</color>, every ''Juggernaut''
-      usage grants <color=#ffd61f>+12 ASPD</color>, <color=#5b7ccf>lasts 15 seconds</color>
-      and stacks up to <color=yellow>6 times</color>. At max stacks, gains an additional
-      <color=#00ffbf>+36% MSPD</color> and all effects are <color=yellow>doubled</color>.'
+      by <val>0.75 seconds</val>, every ''Evasion'' usage shortens the cool-down
+      of ''Juggernaut'' by <val>4 seconds</val>, every ''Juggernaut'' usage grants
+      <aspd>+12 ASPD</aspd>, <color=#5b7ccf>lasts 15 seconds</color> and stacks up
+      to <color=yellow>6 times</color>. At max stacks, gains an additional <mspd>+36%
+      MSPD</mspd> and all effects are <color=yellow>doubled</color>.'
     values:
     - 0.75
     - 3
@@ -694,11 +743,12 @@ MonoBehaviour:
     skillType: 2
     name: '''Famine'''
     icon: {fileID: 21300000, guid: 1d36e177fcc165049b3e21413995a8ac, type: 3}
-    description: All units have their <color=#ff4545>ATK</color> and <color=#ffd61f>ASPD</color>
-      increased by <color=#ff4545>50%</color> and <color=#ffd61f>30</color>, respectively,
-      and restores HP equal to <color=green>30% damage dealt</color>. Your units
-      continuously lose HP while moving, enemies continuously lose HP while in combat.\n\n<i>If
-      <color=#ff00ff>'Equipment - Provision'</color> is selected, you become unaffected.</i>
+    simplifiedIcon: {fileID: 0}
+    description: All units have their <atk>ATK</atk> and <aspd>ASPD</aspd> increased
+      by <atk>50%</atk> and <aspd>30</aspd>, respectively, and restores HP equal
+      to <hp>30% damage dealt</hp>. Your units continuously lose HP while moving,
+      enemies continuously lose HP while in combat.\n\n<i>If <color=#ff00ff>'Equipment
+      - Provision'</color> is selected, you become unaffected.</i>
     values:
     - 0.5
     - 30
@@ -711,6 +761,7 @@ MonoBehaviour:
     skillType: 2
     name: '''Raging Terrains'''
     icon: {fileID: 21300000, guid: 77a1b983db830404b90b66ca6a3601b6, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: Environmental effects have <color=yellow>+100% effectiveness</color>.\n\n<i>If
       any <color=#ff00ff>'Geogolist'</color> upgrade is selected, effect becomes
       <color=yellow>+200%</color> instead.</i>
@@ -721,13 +772,14 @@ MonoBehaviour:
     skillType: 2
     name: '''Subjective Time Dilation'''
     icon: {fileID: 21300000, guid: b9e45e2b0b33c094b88de20c5f498330, type: 3}
-    description: 'Every <color=#ff9717>10 seconds</color>, all presenting enemies
-      alter between the two effects: <color=#5b7ccf>-50% MSPD and ASPD</color> and
-      <color=#ffd61f>+50% MSPD and ASPD</color>. This process happens indefinitely,
-      but has a 2-second cooldown inbetween.'
+    simplifiedIcon: {fileID: 0}
+    description: 'Every <time>10 seconds</time>, all presenting enemies alter between
+      the two effects: <color=#5b7ccf>-50% MSPD and ASPD</color> and <aspd>+50% MSPD
+      and ASPD</aspd>. This process happens indefinitely, but has a 2-second cooldown
+      inbetween.'
     values:
     - 50
-    - 60
+    - 50
     shortDescription: 'Every 10 seconds, all presenting enemies alter between the
       two effects: Reduced MSPD and ASPD and increased MSPD and ASPD. This process
       happens indefinitely.'
@@ -735,10 +787,11 @@ MonoBehaviour:
     skillType: 2
     name: '''Ice Age'''
     icon: {fileID: 21300000, guid: 740358b693e3e4f4da74a619b29cea22, type: 3}
-    description: Enemies have <color=red>+50% max HP</color>. Upon spawning, their
-      HP is halved and they are frozen for <color=#ff9717>40 seconds</color>, but
-      have <color=yellow>+50 DEF</color>, <color=#00ffff>+25 RES</color> and <color=green>recovers
-      2% max HP every second</color> throughout the duration.
+    simplifiedIcon: {fileID: 0}
+    description: Enemies have <atk>+50% max HP</atk>. Upon spawning, their HP is
+      halved and they are frozen for <time>40 seconds</time>, but have <def>+50 DEF</def>,
+      <res>+25 RES</res> and <hp>recovers 2% max HP every second</hp> throughout
+      the duration.
     values:
     - 40
     - 0.5
@@ -753,6 +806,7 @@ MonoBehaviour:
     skillType: 2
     name: '''Adaption'''
     icon: {fileID: 21300000, guid: 42f0b110e02d17f4fb3ee0be4d4f9a9c, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: Enemies <color=yellow>start with 0 DEF and RES</color>, but gain
       <color=green>max HP</color> equals to their base DEF and RES. Upon receiving
       <color=red>physical damage</color>, they gain <color=red>+5 DEF</color>. Upon
@@ -769,9 +823,10 @@ MonoBehaviour:
     skillType: 2
     name: '''Hyper Acceleration'''
     icon: {fileID: 21300000, guid: 5f942a80c4f3b2545a79f68cb46fd748, type: 3}
-    description: All units gain <color=#00ffbf>increased MSPD</color> when continuously
-      moving toward a direction, up to <color=#00ffbf>+200% MSPD</color>. Changing
-      direction will <color=yellow>remove the MSPD buff</color> and inflicts <color=#5b7ccf>a
+    simplifiedIcon: {fileID: 0}
+    description: All units gain <mspd>increased MSPD</mspd> when continuously moving
+      toward a direction, up to <color=#00ffbf>+200% MSPD</color>. Changing direction
+      will <color=yellow>remove the MSPD buff</color> and inflicts <color=#5b7ccf>a
       decaying 'Slow'</color> based on the removed acceleration.\n\n<i>If any <color=#ff00ff>'Arts
       Unit'</color> is selected, you accelerate <color=yellow>50% faster</color>.</i>
     values:
@@ -787,6 +842,7 @@ MonoBehaviour:
     skillType: 2
     name: '''Statis'''
     icon: {fileID: 21300000, guid: 2ad934c44cc754d4aa7ec015d53eaf14, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: 'All units that haven''t moved for more than <color=#ff9717>5 seconds</color>
       enters ''statis'': Has <color=#5b7ccf>-50% ATK</color>, but <color=green>regenerates
       4% HP</color> every second and <color=yellow>HP can not fall below 1</color>.
@@ -805,8 +861,9 @@ MonoBehaviour:
     skillType: 2
     name: '''Gravity'''
     icon: {fileID: 21300000, guid: 4418ff1c5e44b684f80dcb062c51034e, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: <color=yellow>All units have -10% MSPD for every weight level they
-      have</color>. Heavier units continuously <color=#2985FF>pull lighter units</color>
+      have</color>. Heavier units continuously <shift>pull lighter units</shift>
       toward self, pull radius scales with their weight, pull force on other units
       is proportional to weight difference.
     values:
@@ -821,12 +878,12 @@ MonoBehaviour:
     skillType: 2
     name: '''Absolutism'''
     icon: {fileID: 21300000, guid: 0465d508d1d14704d8dcf3737e42f13d, type: 3}
-    description: '- Melee units have <color=green>+100% HP</color>, <color=#00ffbf>+35%
-      MSPD</color>, <color=#2985FF>+2 weight levels</color> and take <color=yellow>50%
-      less physical and magical damage</color> from attacks outside of their attack
-      range.\n- Ranged units gains <color=#ffd61f>15% base attack range as ASPD</color>,
-      attack range <color=red>becomes global</color>, and their projectiles deals
-      <color=#ff00ff>50% more damage</color> per second traveled.'
+    simplifiedIcon: {fileID: 0}
+    description: '- Melee units have <hp>+100% HP</hp>, <mspd>+35% MSPD</mspd>, <weight>+2
+      weight levels</weight> and take <def>50% less physical and magical damage</def>
+      from attacks outside of their attack range.\n- Ranged units gains <aspd>15%
+      base attack range as ASPD</aspd>, attack range <arng>becomes global</arng>,
+      and their projectiles deals <dmg>50% more damage</dmg> per second traveled.'
     values:
     - 1
     - 0.35
@@ -839,6 +896,7 @@ MonoBehaviour:
     skillType: 2
     name: '''Heat Death'''
     icon: {fileID: 21300000, guid: 9ae040fec50ee0447bba3bcfd601be57, type: 3}
+    simplifiedIcon: {fileID: 0}
     description: Your units have <color=#5b7ccf>-45% max HP</color>. Upon death,
       they deal <color=#b1b1b1>200 + 10% HP true damage</color> to all presenting
       enemies. If all enemies are defeated this way, <color=yellow>the battle concludes

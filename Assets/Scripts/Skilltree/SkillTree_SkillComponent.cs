@@ -43,7 +43,8 @@ public class SkillTree_SkillComponent : MonoBehaviour
         UpgradeData upgradeData = SkillTree_Manager._instance.GetUpgradeData(skillName);
         skillType = upgradeData.skillType;
         skillNameText = upgradeData.name;
-        skillDescription = upgradeData.description;
+        skillDescription = ColorUtil.Resolve(upgradeData.description);
+
         skillDescriptionInShort = upgradeData.shortDescription;
 
         if (skillIconImage)

@@ -111,14 +111,14 @@ public class LevelDifficultyModifier : MonoBehaviour
 
             ModifierDetail.text =
                 $"<i>The battle receives these following changes:</i>\n\n" +
-                $"All enemies have their <color=green>HP</color> and <color=#ff4545>ATK</color> increased by " +
-                $"<color=green>{Mathf.CeilToInt(difficultyManager.GetEnemiesHpMultiplier() * 100)}%</color> and " +
-                $"<color=#ff4545>{Mathf.CeilToInt(difficultyManager.GetEnemiesAtkMultiplier() * 100)}%</color>, respectively.";
+                $"All enemies have their <color={ColorUtil.HP}>HP</color> and <color={ColorUtil.ATK}>ATK</color> increased by " +
+                $"<color={ColorUtil.HP}>{Mathf.CeilToInt(difficultyManager.GetEnemiesHpMultiplier() * 100)}%</color> and " +
+                $"<color={ColorUtil.ATK}>{Mathf.CeilToInt(difficultyManager.GetEnemiesAtkMultiplier() * 100)}%</color>, respectively.";
 
             if (ConvertedDiffLevel == (int)DiffType.EnemiesUncombatDRBuff_1)
-                ModifierDetail.text += $"\n\nEnemies who are not in combat mode takes <color=yellow>{difficultyManager.UncombatDR_1 * 100}% less</color> physical and magical damage.";
+                ModifierDetail.text += $"\n\nEnemies who are not in combat mode takes <color={ColorUtil.DEF}>{difficultyManager.UncombatDR_1 * 100}% less</color> physical and magical damage.";
             else if (ConvertedDiffLevel >= (int)DiffType.EnemiesUncombatDRBuff_2)
-                ModifierDetail.text += $"\n\nEnemies who are not in combat mode takes <color=yellow>{difficultyManager.UncombatDR_2 * 100}% less</color> physical and magical damage.";
+                ModifierDetail.text += $"\n\nEnemies who are not in combat mode takes <color={ColorUtil.DEF}>{difficultyManager.UncombatDR_2 * 100}% less</color> physical and magical damage.";
 
             if (ConvertedDiffLevel >= (int)DiffType.ExtraEnemies)
                 ModifierDetail.text += "\n\nMore enemies will appear.";
@@ -141,34 +141,34 @@ public class LevelDifficultyModifier : MonoBehaviour
 
             if (ConvertedDiffLevel >= (int)DiffType.EnemiesAlertBuff)
                 ModifierDetail.text += $"\n\nWhen patrolling enemies are attacked, " +
-                    $"they gain <color=yellow>+{difficultyManager.AlertMspdBonus * 100}% MSPD</color> when moving toward the source of the attack.";
+                    $"they gain <color={ColorUtil.MSPD}>+{difficultyManager.AlertMspdBonus * 100}% MSPD</color> when moving toward the source of the attack.";
 
             if (ConvertedDiffLevel == (int)DiffType.EnemiesDefCCBuff_1)
                 ModifierDetail.text +=
-                    $"\n\nEnemies gains <color=yellow>{difficultyManager.CCDefenseFlatBuff_1 / difficultyManager.CCDefenseFlatFallOff_1} stacks</color> " +
-                    $"of <color=#ff9717>+{difficultyManager.CCDefenseFlatFallOff_1}</color> <color=yellow>DEF</color> and <color=#00ffff>RES</color>. " +
+                    $"\n\nEnemies gains {difficultyManager.CCDefenseFlatBuff_1 / difficultyManager.CCDefenseFlatFallOff_1} stacks " +
+                    $"of <color=#CA5F07>+{difficultyManager.CCDefenseFlatFallOff_1}</color> <color={ColorUtil.DEF}>DEF</color> and <color={ColorUtil.RES}>RES</color>. " +
                     $"One stack is removed each time they are inflicted by negative status, down to 0.";
             else if (ConvertedDiffLevel >= (int)DiffType.EnemiesDefCCBuff_2)
                 ModifierDetail.text +=
-                    $"\n\nEnemies gains <color=yellow>{difficultyManager.CCDefenseFlatBuff_2 / difficultyManager.CCDefenseFlatFallOff_2} stacks</color> " +
-                    $"of <color=#ff9717>+{difficultyManager.CCDefenseFlatFallOff_2}</color> <color=yellow>DEF</color> and <color=#00ffff>RES</color>. " +
+                    $"\n\nEnemies gains {difficultyManager.CCDefenseFlatBuff_2 / difficultyManager.CCDefenseFlatFallOff_2} stacks " +
+                    $"of <color=#CA5F07>+{difficultyManager.CCDefenseFlatFallOff_2}</color> <color={ColorUtil.DEF}>DEF</color> and <color={ColorUtil.RES}>RES</color>. " +
                     $"One stack is removed each time they are inflicted by negative status, down to 0.";
 
             if (ConvertedDiffLevel >= (int)DiffType.EnemiesStatusResistant)
-                ModifierDetail.text += $"\n\nMelee enemies gains <color=#ff00ff>status resistance</color>, which halves the durations of negative statuses on them.";
+                ModifierDetail.text += $"\n\nMelee enemies gains <color={ColorUtil.WEIGHT}>status resistance</color>, which halves the durations of negative statuses on them.";
 
             if (ConvertedDiffLevel == (int)DiffType.EnemiesCombatBuff_1)
             {
                 ModifierDetail.text += $"\n\nWhen enemy enters combat for the first time, " +
-                    $"they gains <color=red>+{difficultyManager.CombatEnterAtk_1}% ATK</color> " +
-                    $"and <color=#ffd61f>+{difficultyManager.CombatEnterAspd_1} ASPD</color>. " +
+                    $"they gains <color={ColorUtil.ATK}>+{difficultyManager.CombatEnterAtk_1}% ATK</color> " +
+                    $"and <color={ColorUtil.ASPD}>+{difficultyManager.CombatEnterAspd_1} ASPD</color>. " +
                     $"Effect lasts {difficultyManager.CombatEnterDuration_1} seconds.";
             }
             else if (ConvertedDiffLevel >= (int)DiffType.EnemiesCombatBuff_2)
                 ModifierDetail.text += $"\n\nWhen enemy enters combat for the first time, " +
-                    $"they gains <color=red>+{difficultyManager.CombatEnterAtk_2}% ATK</color>, " +
-                    $"<color=#ffd61f>+{difficultyManager.CombatEnterAspd_2} ASPD</color> " +
-                    $"and <color=#00ffbf>+{difficultyManager.CombatEnterMspd_2}% MSPD</color>. " +
+                    $"they gains <color={ColorUtil.ATK}>+{difficultyManager.CombatEnterAtk_2}% ATK</color>, " +
+                    $"<color={ColorUtil.ASPD}>+{difficultyManager.CombatEnterAspd_2} ASPD</color> " +
+                    $"and <color={ColorUtil.MSPD}>+{difficultyManager.CombatEnterMspd_2}% MSPD</color>. " +
                     $"Effect lasts {difficultyManager.CombatEnterDuration_2} seconds.";
 
             if (ConvertedDiffLevel == (int) DiffType.PlayerCD_1)
@@ -211,57 +211,57 @@ public class LevelDifficultyModifier : MonoBehaviour
         {
             case Effect.AffectedStat.HP:
                 if (stat.valueType == Effect.ValueType.PERCENTAGE)
-                    return $"<color=green>+{stat.Value}% HP</color>";
+                    return $"<color={ColorUtil.HP}>+{stat.Value}% HP</color>";
                 else
-                    return $"<color=green>+{stat.Value} HP</color>";
+                    return $"<color={ColorUtil.HP}>+{stat.Value} HP</color>";
             
             case Effect.AffectedStat.ATK:
                 if (stat.valueType == Effect.ValueType.PERCENTAGE)
-                    return $"<color=red>+{stat.Value}% ATK</color>";
+                    return $"<color={ColorUtil.ATK}>+{stat.Value}% ATK</color>";
                 else
-                    return $"<color=red>+{stat.Value} ATK</color>";
+                    return $"<color={ColorUtil.ATK}>+{stat.Value} ATK</color>";
             
             case Effect.AffectedStat.DEF:
                 if (stat.valueType == Effect.ValueType.PERCENTAGE)
-                    return $"<color=yellow>+{stat.Value}% DEF</color>";
+                    return $"<color={ColorUtil.DEF} >+{stat.Value}% DEF</color>";
                 else
-                    return $"<color=yellow>+{stat.Value} DEF</color>";
+                    return $"<color={ColorUtil.DEF}>+{stat.Value} DEF</color>";
 
             case Effect.AffectedStat.RES:
                 if (stat.valueType == Effect.ValueType.PERCENTAGE)
-                    return $"<color=#00ffff>+{stat.Value}% RES</color>";
+                    return $"<color={ColorUtil.RES}>+{stat.Value}% RES</color>";
                 else
-                    return $"<color=#00ffff>+{stat.Value} RES</color>";
+                    return $"<color={ColorUtil.RES}>+{stat.Value} RES</color>";
 
             case Effect.AffectedStat.ASPD:
                 if (stat.valueType == Effect.ValueType.PERCENTAGE)
-                    return $"<color=#ffd61f>+{stat.Value}% ASPD</color>";
+                    return $"<color={ColorUtil.ASPD}>+{stat.Value}% ASPD</color>";
                 else
-                    return $"<color=#ffd61f>+{stat.Value} ASPD</color>";
+                    return $"<color={ColorUtil.ASPD}>+{stat.Value} ASPD</color>";
 
             case Effect.AffectedStat.MSPD:
                 if (stat.valueType == Effect.ValueType.PERCENTAGE)
-                    return $"<color=#00ffbf>+{stat.Value}% MSPD</color>";
+                    return $"<color={ColorUtil.MSPD}>+{stat.Value}% MSPD</color>";
                 else
-                    return $"<color=#00ffbf>+{stat.Value} MSPD</color>";
+                    return $"<color={ColorUtil.MSPD}>+{stat.Value} MSPD</color>";
 
             case Effect.AffectedStat.ARNG:
                 if (stat.valueType == Effect.ValueType.PERCENTAGE)
-                    return $"<color=#ff00ff>+{stat.Value}% ARNG</color>";
+                    return $"<color={ColorUtil.ARNG}>+{stat.Value}% ARNG</color>";
                 else
-                    return $"<color=#ff00ff>+{stat.Value} ARNG</color>";
+                    return $"<color={ColorUtil.ARNG}>+{stat.Value} ARNG</color>";
 
             case Effect.AffectedStat.WEIGHT:
                 if (stat.valueType == Effect.ValueType.PERCENTAGE)
-                    return $"<color=#ff00ff>+{stat.Value}% weight</color>";
+                    return $"<color={ColorUtil.WEIGHT}>+{stat.Value}% weight</color>";
                 else
-                    return $"<color=#ff00ff>+{stat.Value} weight</color>";
+                    return $"<color={ColorUtil.WEIGHT}>+{stat.Value} weight</color>";
 
             default:
                 if (stat.valueType == Effect.ValueType.PERCENTAGE)
-                    return $"<color=#ff00ff>+{stat.Value}% {stat.affectedStat.ToString()}</color>";
+                    return $"<color=#b1b1b1>+{stat.Value}% {stat.affectedStat.ToString()}</color>";
                 else
-                    return $"<color=#ff00ff>+{stat.Value} {stat.affectedStat.ToString()}</color>";
+                    return $"<color=#b1b1b1>+{stat.Value} {stat.affectedStat.ToString()}</color>";
         }
     }
 

@@ -420,7 +420,6 @@ public class EnemyBase : EntityBase
         return GetUniversalDestination();
     }
 
-    private int obstacleLayerIndex = 8;
     private LayerMask obstacleLayer = 1 << 8;
     private float cornerAvoidanceDistance = 100f;
 

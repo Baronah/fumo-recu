@@ -187,7 +187,7 @@ public class Candleknight : EnemyBase
             $"• Holds {MaxCandles} candles. While in shrouded area, stops moving to channel for several seconds " +
             $"and places a candle on the spot when completed.\n" +
             "• Candle lightens the area around itself, disabling shrouded zones.\n" +
-            "• Candle can be frozen to temporarily disable its lighting effect throughout the duration.\n" +
+            "• Candle can be frozen to temporarily disable its lighting effect for 10 seconds.\n" +
             "• Drops all remaining candles upon death.";
         TooltipsDescription =
             $"Holds {MaxCandles} candles. Places a candle on shrouded zone to <color=yellow>lighten its surrounding area</color>. Drops candle upon death.";

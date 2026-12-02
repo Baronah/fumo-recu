@@ -283,29 +283,28 @@ public class PlayerManager : MonoBehaviour
         SwapReadyEffect.SetActive(CanSwapPlayer);
     }
 
-    public void PlayerInvoke_SetSkillUI(SkillTree_Manager.SkillName name, Sprite sprite, Color color)
+    public void PlayerInvoke_SetSkillUI(SkillTree_Manager.SkillName name, Sprite sprite, Color color, string text = "")
     {
-        PlayerInvoke_SetSkillUI(new UI_SkillSet() { SkillName = name, Color = color, Sprite = sprite });
+        PlayerInvoke_SetSkillUI(new UI_SkillSet() { SkillName = name, Color = color, Sprite = sprite, Text = text });
     }
 
     public void PlayerInvoke_SetSkillUI(params UI_SkillSet[] skillSets)
     {
+        if (skillSets.Length <= 0) return;
         foreach (var skillSet in skillSets)
         {
             if (StatusesUI.ContainsKey(skillSet.SkillName))
             {
                 var similar = StatusesUI[skillSet.SkillName];
-                similar.color = skillSet.Color;
-                similar.sprite = skillSet.Sprite;
+                similar.SetSkillUI(skillSet.Sprite, skillSet.Color, skillSet.Text);
             }
             else
             {
                 GameObject upgradeUI = Instantiate(UpgradeUIPrefab, StatusBarUI.transform);
-                Image img = upgradeUI.GetComponent<Image>();
-                img.sprite = skillSet.Sprite;
-                img.color = skillSet.Color;
+                UI_PlayerSkillStatus skillStatus = upgradeUI.GetComponent<UI_PlayerSkillStatus>();
+                skillStatus.SetSkillUI(skillSet.Sprite, skillSet.Color, skillSet.Text);
 
-                StatusesUI.Add(skillSet.SkillName, img);
+                StatusesUI.Add(skillSet.SkillName, skillStatus);
             }
         }
 
@@ -333,7 +332,7 @@ public class PlayerManager : MonoBehaviour
 
 
     [SerializeField] GameObject StatusBarUI, UpgradeUIPrefab;
-    Dictionary<SkillTree_Manager.SkillName, Image> StatusesUI = new();
+    Dictionary<SkillTree_Manager.SkillName, UI_PlayerSkillStatus> StatusesUI = new();
 
     short maxHold = 4;
     Vector2 defaultScale = new(0.6f, 0.6f), 
@@ -346,8 +345,8 @@ public class PlayerManager : MonoBehaviour
         if (barUpdateCounter < 6) return;
         barUpdateCounter = 0;
 
-        StatusesUI.OrderBy(su => su.Key);
-        List<Image> Statuses = StatusesUI.Values.ToList();
+        StatusesUI = StatusesUI.OrderBy(su => su.Key).ToDictionary(su => su.Key, su => su.Value);
+        List<UI_PlayerSkillStatus> Statuses = StatusesUI.Values.ToList();
         if (Statuses.Count <= 0) return;
 
         Vector3 position = Vector3.zero;
@@ -359,7 +358,7 @@ public class PlayerManager : MonoBehaviour
 
         for (int i = 0; i < StatusesUI.Count; ++i)
         {
-            Image upgrade = Statuses[i];
+            UI_PlayerSkillStatus upgrade = Statuses[i];
             
             position = new Vector3(offset * (i - mid), 0, 0);
             if (StatusesUI.Count % 2 == 0) position.x += offset / 2;
@@ -878,7 +877,7 @@ public class PlayerManager : MonoBehaviour
             techView.SetActive(hasTechThisLoop);
             if (!hasTechThisLoop) continue;
             
-            UpgradeData skillDataSet = player.Skills.ElementAt(i);
+            UpgradeData skillDataSet = player.Skills.Values.ElementAt(i);
             Image skillIcon = techView.GetComponentInChildren<Image>();
             TMP_Text[] txts = techView.GetComponentsInChildren<TMP_Text>();
 
@@ -990,7 +989,7 @@ public class PlayerManager : MonoBehaviour
     }
 }
 
-public class PlayerTooltipsInfo
+public struct PlayerTooltipsInfo
 {
     public Sprite Icon { get; set; }
     public Sprite AttackSprite { get; set; }
@@ -1046,4 +1045,5 @@ public class UI_SkillSet
     public SkillTree_Manager.SkillName SkillName;
     public Sprite Sprite;
     public Color Color;
+    public string Text = "";
 }

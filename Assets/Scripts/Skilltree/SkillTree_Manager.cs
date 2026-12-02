@@ -731,9 +731,9 @@ public class SkillTree_Manager : MonoBehaviour
         };
 
         skillDetailsText.text =
-            (upgradeData.description + $"\n\n<i><color=#b1b1b1>{skill.favorText}</color></i>").Replace(@"\n", "\n");
-        skillNameText.text = upgradeData.name;
-        skillIconImage.sprite = upgradeData.icon;
+            (skill.skillDescription + $"\n\n<i><color=#b1b1b1>{skill.favorText}</color></i>").Replace(@"\n", "\n");
+        skillNameText.text = skill.skillNameText;
+        skillIconImage.sprite = skill.skillIcon;
     }
 
     public void ConfirmSkillSelect()

@@ -20221,8 +20221,8 @@ MonoBehaviour:
     Effect is removed upon taking damage.
   skillDescriptionInShort: Upon entering the field, gains bonus MSPD until damage
     is taken.
-  favorText: Looks mint, and every bit as pure. Just one drop, and the pleasing scent
-    will follow to you 'til the end of the world.
+  favorText: She will take small steps to follow in the footsteps of someone she
+    trusts, but will also get drawn to something else suddenly and drift away excitedly.
   mutuallyExclusiveSkills: 2500000023000000
   Overlay: {fileID: 0}
 --- !u!114 &850433568
@@ -31606,7 +31606,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4293190884
-  m_fontColor: {r: 0.89433956, g: 0.89433956, b: 0.89433956, a: 1}
+  m_fontColor: {r: 0.81960785, g: 0.81960785, b: 0.81960785, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -31985,7 +31985,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4415095, g: 0.4415095, b: 0.4415095, a: 1}
+  m_Color: {r: 0.4264151, g: 0.42400143, b: 0.42400143, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -53659,8 +53659,8 @@ MonoBehaviour:
     up to <color=#5b7ccf>2 seconds</color>.
   skillDescriptionInShort: When 'Der Tag Neight Sich' defeats an enemy, it creates
     another wave of projectiles starting at their position.
-  favorText: Nothing lasts forever, everyone will die someday. Nevertheless, I want
-    to connect to their souls.
+  favorText: '"Oh flowers, bloom in fantasies, even if your time delays not.\nAs
+    long as you still have your short lives.\nFor now, just bloom with pride."'
   mutuallyExclusiveSkills: 1b0000001c0000001d00000033000000
   Overlay: {fileID: 0}
 --- !u!114 &2001172645

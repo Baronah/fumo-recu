@@ -26,9 +26,8 @@ MonoBehaviour:
     EnvironmentTypes: 
     BanSkills: 
     ChallengeModeModifier: '''Hounds'' have greatly increased HP and ATK.'
-    SecretDes: The comrade woke me up, and when I opened my eyes, before me was a
-      distant place, the middle of a forest.\n\nWe tried to process what had happened,
-      but nothing really came to mind...
+    SecretDes: '"Dear Eleanor,\nI was so glad to receive your letter. I hope all
+      is well for you.'
   - SceneAssetReferences:
       m_AssetGUID: f4c9e32659abe90419b048428e30a2a2
       m_SubObjectName: 
@@ -44,10 +43,10 @@ MonoBehaviour:
     BanSkills: 
     ChallengeModeModifier: Terrains and enemies will differ in places, and more enemies
       will appear.
-    SecretDes: Everything had been a mess earlier - the smoke of the battlefield,
-      the clashing of swords, the sound of Arts being channeled, and people falling
-      one after another...\n\nThen, an Originium bomb exploded right next to me.\n\nI
-      think that was when I was knocked unconscious. I thought I was a goner...
+    SecretDes: You raised an assortment of questions in your last letter. It goes
+      to show your learning is still ploughing forth, and it makes me truly happy
+      that even with your illness, you've neither abandoned schoolwork nor forgotten
+      your inquisitive heart. Yet at the same time, it worries me a little too.
   - SceneAssetReferences:
       m_AssetGUID: 46531bf0c44455e48a917bd76f67c89b
       m_SubObjectName: 
@@ -63,9 +62,8 @@ MonoBehaviour:
     BanSkills: 
     ChallengeModeModifier: Bloodboil Knightclub Elite's ability stacks twice as fast.
       All enemies have increased MSPD.
-    SecretDes: Now here we are.\n\nMe and my comrade, only two of us, suddenly appear
-      in this forest, surrounded by trees and dead silence. We still held on to our
-      weapons, overwhelmed by pure confusion.
+    SecretDes: If you should run into any troubles, feel free to write, be it to
+      me or someone else. We'll be all too happy to lend you our help.
   - SceneAssetReferences:
       m_AssetGUID: eee8edade3d19f140a922c70788f2803
       m_SubObjectName: 
@@ -81,8 +79,8 @@ MonoBehaviour:
     BanSkills: 
     ChallengeModeModifier: One Sentinel has their position changed and takes different
       route. All 'Sentinels' have increased MSPD.
-    SecretDes: 'Suddenly, a tear streamed down my face.\n\nI will never understand
-      what kind of feeling it was: sadness, panic, or relief.'
+    SecretDes: I hope the accident doesn't weigh too much on your mind. Especially
+      concerning Miranda. It wasn't your fault in any way."
   - SceneAssetReferences:
       m_AssetGUID: 93e86f3bb47d4094991140c0a33d3c2d
       m_SubObjectName: 
@@ -99,10 +97,7 @@ MonoBehaviour:
     BanSkills: 
     ChallengeModeModifier: '''Sentinel''''s alarm grants greatly increased ATK and
       MSPD. Enemies have their weights increased by 1.'
-    SecretDes: We had been certain of our deaths. It had been engraved in our minds
-      ever since we stepped onto the battlefield.\n\nIf this really is the afterlife,
-      then so be it.\n\nMaybe I even feel a little happy that I still get to see
-      this beauty one more time, even if this is the last.
+    SecretDes: It took the Feline girl a while to finally get to the next letter...
   - SceneAssetReferences:
       m_AssetGUID: 7977e69d7cf749e44bbd543533c32746
       m_SubObjectName: 
@@ -118,9 +113,7 @@ MonoBehaviour:
     BanSkills: 
     ChallengeModeModifier: All enemies become immune to physical and magical damage.
       'Originiutants' have increased ASPD.
-    SecretDes: Except that, maybe this isn't the afterlife.\n\nEverything still feels
-      so real, our senses work perfectly.\n\nWe try to kick, swing the weapon and
-      cast Arts, all are normal.
+    SecretDes: '"Dear Eleanor, have you found respite in life aboard Rhodes Island?'
   - SceneAssetReferences:
       m_AssetGUID: 280145a59ff2a6e4e8e179082d60ca0d
       m_SubObjectName: 
@@ -136,7 +129,9 @@ MonoBehaviour:
     EnvironmentTypes: 01000000
     BanSkills: 
     ChallengeModeModifier: Terrain and enemies will differ in places.
-    SecretDes: 
+    SecretDes: 'I have some good news, and wanted to tell you first thing: Miranda''s
+      regained consciousness lately. She''s slowly on the mend, and there have been
+      no life-threatening residual effects.'
   - SceneAssetReferences:
       m_AssetGUID: 9c829ef5b7f63734ebe46ccb124260f1
       m_SubObjectName: 
@@ -153,7 +148,10 @@ MonoBehaviour:
     BanSkills: 
     ChallengeModeModifier: More 'Caustic Originium Spiders' will appear. One 'Sudaram'
       has different starting position.
-    SecretDes: 
+    SecretDes: I always curse myself; I should never have let my students bear such
+      a heavy burden. I've been able to tell that you've taken on some kind of heavy
+      weight upon yourself, ever since the accident.\nIt was nothing more than an
+      accident; it was nobody's fault. Of course, that includes you.
   - SceneAssetReferences:
       m_AssetGUID: 64a831af6d6b3ed478a5d905ae6d2fde
       m_SubObjectName: 
@@ -169,7 +167,9 @@ MonoBehaviour:
     BanSkills: 
     ChallengeModeModifier: Some 'Originutants' will be replaced by 'Bloodboil Knightclub
       Elites'.
-    SecretDes: 
+    SecretDes: Just as I've mentioned previously:\nEveryone, seeing you blame yourself
+      and force yourself because of it, has been duly worried.\nEleanor, it's my
+      hope you don't stretch yourself too thin.
   - SceneAssetReferences:
       m_AssetGUID: 25d55073365bba546bf074bc5649ea87
       m_SubObjectName: 
@@ -185,7 +185,10 @@ MonoBehaviour:
     EnvironmentTypes: 0100000004000000
     BanSkills: 1a00000019000000
     ChallengeModeModifier: Enemies will try to steal the Mint Fumo instead.
-    SecretDes: 
+    SecretDes: I want you to remember, our pursuit of the truth originates from our
+      purest curiosity and thirst, and it's not for some outside force to impose
+      on us. Miranda's never blamed you. Just as you made your choices, she did nothing
+      more than make hers too.
   - SceneAssetReferences:
       m_AssetGUID: a030743e38a074747bed2154188883a1
       m_SubObjectName: 
@@ -200,7 +203,9 @@ MonoBehaviour:
     BanSkills: 
     ChallengeModeModifier: When 'Shrouded Assassin''s [Toward Death] is triggered,
       additional enemies will appear.
-    SecretDes: 
+    SecretDes: Miranda is undergoing further therapy right now at hospital, and she's
+      in quite hale condition, far be it from you to worry. She misses you very much,
+      and she's written to you too. If you get the chance, do pay her a visit.
   - SceneAssetReferences:
       m_AssetGUID: a7895f7119506444ea1f9301e70fefe8
       m_SubObjectName: 
@@ -234,7 +239,8 @@ MonoBehaviour:
     ChallengeModeModifier: Some 'Candles' will be placed beforehand. 'Knight Territory
       Hibernators' need to stay inside shrouded zones for longer to fall asleep,
       and have increased ATK and MSPD upon waking up.
-    SecretDes: 
+    SecretDes: And don't forget. We chase the same unknown answer. It's not a duty
+      forced on us by anyone. On this journey, you are not alone.
   - SceneAssetReferences:
       m_AssetGUID: bf1f81c12ec4f1848a6c9a18f207bff1
       m_SubObjectName: 
@@ -242,14 +248,16 @@ MonoBehaviour:
       m_EditorAssetChanged: 1
     Title: 24ji
     Description: Passing through today, and before long it is tomorrow.
-    AddOn: 
+    AddOn: <color=yellow>'Knight Territory Hibernators' have reduced max HP, but
+      greatly increased DEF and RES.</color>
     StageCompleteCondition: 1
     AppearingEnemies: 020000000c0000000e00000010000000
     EnvironmentTypes: 0500000001000000
     BanSkills: 
     ChallengeModeModifier: Different starting position. 'Candleknights' hold additional
       candles.
-    SecretDes: 
+    SecretDes: I look forward to your reply, Eleanor. Everyone is eager to know how
+      you've been doing lately."
   - SceneAssetReferences:
       m_AssetGUID: 98efc80de1d633246ac76bc700274480
       m_SubObjectName: 

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using static LevelDifficultyModifier;
 using static PlayerManager;
 using static SkillTree_Manager;
-using SkillType = PlayerManager.SkillType;
+using SkillType = SkillTree_Manager.SkillType;
 
 public class PlayerBase : EntityBase
 {
@@ -32,14 +32,28 @@ public class PlayerBase : EntityBase
     protected Slider WindanthemSlider;
     protected TMP_Text WindanthemCounter;
 
-    public HashSet<UpgradeData> Skills = new();
-    public bool HasSkill(SkillName skillName) => Skills.Any(s => s.skillName == skillName);
-    public UpgradeData GetSkill(SkillName skillName) => Skills.FirstOrDefault(s => s.skillName == skillName);
+    public Dictionary<SkillName, UpgradeData> Skills = new();
+    public bool HasSkill(SkillName skillName) => Skills.ContainsKey(skillName);
+    public UpgradeData GetSkill(SkillName skillName) => Skills.GetValueOrDefault(skillName);
     public float[] GetSkillValues(SkillName skillName)
     {
         if (HasSkill(skillName)) 
-            return Skills.FirstOrDefault(s => s.skillName == skillName).values;
+            return Skills.FirstOrDefault(s => s.Value.skillName == skillName).Value.values;
         return UpgradesManager._instance.GetUpgradeValues(skillName);
+    }
+
+    private Sprite GetSkillImage(SkillType type, SkillName skillName)
+    {
+        if (HasSkill(skillName))
+            return GetSkill(skillName).simplifiedIcon;
+        return UpgradesManager._instance.GetUpgradeData(type, skillName).simplifiedIcon;
+    }
+
+    private Sprite GetSkillImage(SkillName name)
+    {
+        if (HasSkill(name))
+            return GetSkill(name).simplifiedIcon;
+        return UpgradesManager._instance.GetUpgradeData(name).simplifiedIcon;
     }
 
     protected Coroutine SkillCoroutine = null;
@@ -91,7 +105,7 @@ public class PlayerBase : EntityBase
     public float scope_MaxRangeThreshold, scope_MaxDamageUp;
     float idea_UltimateRefundBase, idea_SpecialRefundBase;
     float idea_ContinuousBuff, idea_ContinuousBuffCap;
-    short book_AttentionMaxReduction;
+    float book_AttentionMaxBonusDmg;
     float book_effectThreshold, book_atkBuff, book_aspdBuff;
     float device_effectThreshold,
           device_attentionMinThreshold,
@@ -107,8 +121,8 @@ public class PlayerBase : EntityBase
         blade_LowHpThreshold = bladeValues[2];
 
         float[] scopeValues = GetSkillValues(SkillTree_Manager.SkillName.EQUIPMENT_SCOPE);
-        scope_MaxRangeThreshold = scopeValues[1];
-        scope_MaxDamageUp = scopeValues[2];
+        scope_MaxDamageUp = scopeValues[1]; 
+        scope_MaxRangeThreshold = scopeValues[2];
 
         float[] ideasValues = GetSkillValues(SkillTree_Manager.SkillName.WINGED_STEPS_C);
         idea_SpecialRefundBase = ideasValues[0];
@@ -120,7 +134,7 @@ public class PlayerBase : EntityBase
         book_effectThreshold = bookValues[0];
         book_atkBuff = bookValues[1];
         book_aspdBuff = bookValues[2];
-        book_AttentionMaxReduction = (short)bookValues[3];
+        book_AttentionMaxBonusDmg = bookValues[3];
 
         float[] deviceValues = GetSkillValues(SkillTree_Manager.SkillName.ATTENTION_DEVICE);
         device_effectThreshold = deviceValues[0];
@@ -177,6 +191,8 @@ public class PlayerBase : EntityBase
     }
 
     float geologistCountUp = 0;
+    readonly string GeoAtkBuffKey = "GEOLOGIST_ATK_BUFF";
+    readonly string GeoMspdBuffKey = "GEOLOGIST_MSPD_BUFF";
     public virtual void ProcessPlayerGeologistUpgrade()
     {
         geologistCountUp += Time.fixedDeltaTime;
@@ -198,27 +214,27 @@ public class PlayerBase : EntityBase
             ReduceUltimateCooldown(geologistCountUp * GetSkillValues(SkillTree_Manager.SkillName.GEOLOGIST_OBSERVE)[0], PlayerBase.CooldownReductionType.FLAT);
             playerManager.PlayerInvoke_SetSkillUI(
                     SkillTree_Manager.SkillName.GEOLOGIST_OBSERVE,
-                    GetSkillImage(SkillTree_Manager.SkillName.GEOLOGIST_OBSERVE),
+                    GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.GEOLOGIST_OBSERVE),
                     Color.yellow
                 );
         }
 
         if (HasSkill(SkillTree_Manager.SkillName.GEOLOGIST_STUDY))
         {
-            ApplyEffect(Effect.AffectedStat.ATK, "GEOLOGIST_ATK_BUFF", GetSkillValues(SkillTree_Manager.SkillName.GEOLOGIST_STUDY)[0], 0.5f, Effect.ValueType.PERCENTAGE);
+            ApplyEffect(Effect.AffectedStat.ATK, GeoAtkBuffKey, GetSkillValues(SkillTree_Manager.SkillName.GEOLOGIST_STUDY)[0], 0.5f, Effect.ValueType.PERCENTAGE);
             playerManager.PlayerInvoke_SetSkillUI(
                 SkillTree_Manager.SkillName.GEOLOGIST_STUDY,
-                GetSkillImage(SkillTree_Manager.SkillName.GEOLOGIST_STUDY),
+                GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.GEOLOGIST_STUDY),
                 Color.yellow
             );
         }
 
         if (HasSkill(SkillTree_Manager.SkillName.GEOLOGIST_EXPLORE))
         {
-            ApplyEffect(Effect.AffectedStat.MSPD, "GEOLOGIST_MSPD_BUFF", GetSkillValues(SkillTree_Manager.SkillName.GEOLOGIST_EXPLORE)[0], 0.5f, Effect.ValueType.PERCENTAGE);
+            ApplyEffect(Effect.AffectedStat.MSPD, GeoMspdBuffKey, GetSkillValues(SkillTree_Manager.SkillName.GEOLOGIST_EXPLORE)[0], 0.5f, Effect.ValueType.PERCENTAGE);
             playerManager.PlayerInvoke_SetSkillUI(
                 SkillTree_Manager.SkillName.GEOLOGIST_EXPLORE,
-                GetSkillImage(SkillTree_Manager.SkillName.GEOLOGIST_EXPLORE),
+                GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.GEOLOGIST_EXPLORE),
                 Color.yellow
             );
         }
@@ -231,8 +247,8 @@ public class PlayerBase : EntityBase
         base.OnEnvironmentalTileExit(environmentType);
         if (environmentalTilesStandingOn.Count <= 0)
         {
-            RemoveEffect("GEOGOLIST_ATK_BUFF");
-            RemoveEffect("GEOGOLIST_MSPD_BUFF");
+            RemoveEffect(GeoAtkBuffKey);
+            RemoveEffect(GeoMspdBuffKey);
         }
     }
 
@@ -242,6 +258,7 @@ public class PlayerBase : EntityBase
     }
 
     float w_countUp = 0;
+    readonly string WindBladeBuffKey = "WIND_BLADE_BUFF";
     void WindBladeBuff()
     {
         w_countUp += Time.fixedDeltaTime;
@@ -250,20 +267,28 @@ public class PlayerBase : EntityBase
 
         if (!HasSkill(SkillTree_Manager.SkillName.WINGED_STEPS_B)) return;
 
-        float amount = b_moveSpeed == 0
+        float bonusMspd = b_moveSpeed == 0
             ? 0 
             : (moveSpeed - b_moveSpeed) / (b_moveSpeed * 0.01f);
 
-        if (amount > 0) ApplyEffect(Effect.AffectedStat.ASPD, "WIND_BLADE_BUFF", amount * 0.7f, 0.15f, Effect.ValueType.PERCENTAGE);
+        float bonusAspd = bonusMspd * WindBladMspdToAspdConversationRate;
+        if (bonusAspd > 0) ApplyEffect(Effect.AffectedStat.ASPD, WindBladeBuffKey, bonusAspd, 0.15f, Effect.ValueType.PERCENTAGE);
+
+        playerManager.PlayerInvoke_SetSkillUI(
+            SkillTree_Manager.SkillName.WINGED_STEPS_B  ,
+            GetSkillImage(SkillTree_Manager.SkillName.WINGED_STEPS_B),
+            ColorUtil.mint,
+            bonusAspd.ToString("F0"));
     }
 
     float i_countUp = 0;
     bool previouslyMoving = true;
     short i_ContiuousCounter = 0;
+    readonly float ideaInterval = 0.4f;
     void IdeasBuff()
     {
         i_countUp += Time.fixedDeltaTime;
-        if (i_countUp < 1f) return;
+        if (i_countUp < ideaInterval) return;
         float interval = i_countUp;
         i_countUp = 0;
 
@@ -277,11 +302,23 @@ public class PlayerBase : EntityBase
         {
             float reduceAmount = interval * (idea_UltimateRefundBase * (1f + idea_ContinuousBuff * i_ContiuousCounter));
             ReduceUltimateCooldown(reduceAmount, CooldownReductionType.PERCENTAGE_CURRENT);
+
+            playerManager.PlayerInvoke_SetSkillUI(
+                    SkillTree_Manager.SkillName.WINGED_STEPS_C,
+                    GetSkillImage(SkillTree_Manager.SkillName.WINGED_STEPS_C),
+                    ColorUtil.mint
+                );
         }
         else
         {
             float reduceAmount = interval * (idea_SpecialRefundBase * (1f + idea_ContinuousBuff * i_ContiuousCounter));
             ReduceSpecialCooldown(reduceAmount, CooldownReductionType.PERCENTAGE_CURRENT);
+
+            playerManager.PlayerInvoke_SetSkillUI(
+                SkillTree_Manager.SkillName.WINGED_STEPS_C,
+                GetSkillImage(SkillTree_Manager.SkillName.WINGED_STEPS_C),
+                ColorUtil.ColorFromHex(ColorUtil.VAL)
+            );
         }
 
         previouslyMoving = isMoving;
@@ -310,14 +347,15 @@ public class PlayerBase : EntityBase
             {
                 playerManager.PlayerInvoke_SetSkillUI(
                     SkillTree_Manager.SkillName.ATTENTION_BOOK,
-                    GetSkillImage(SkillTree_Manager.SkillName.ATTENTION_BOOK),
-                    Color.red);
+                    GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.ATTENTION_BOOK),
+                    Color.red,
+                    "MAX");
             }
             else
             {
                 playerManager.PlayerInvoke_SetSkillUI(
                     SkillTree_Manager.SkillName.ATTENTION_BOOK,
-                    GetSkillImage(SkillTree_Manager.SkillName.ATTENTION_BOOK),
+                    GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.ATTENTION_BOOK),
                     Color.yellow);
             }
         }
@@ -337,14 +375,15 @@ public class PlayerBase : EntityBase
                 lifeSteal += device_attentionMinLifesteal;
                 playerManager.PlayerInvoke_SetSkillUI(
                     SkillTree_Manager.SkillName.ATTENTION_DEVICE,
-                    GetSkillImage(SkillTree_Manager.SkillName.ATTENTION_DEVICE),
-                    Color.red);
+                    GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.ATTENTION_DEVICE),
+                    Color.red,
+                    "MAX");
             }
             else if (!hasLifestealBuffFromAttentionMin)
             {
                 playerManager.PlayerInvoke_SetSkillUI(
                     SkillTree_Manager.SkillName.ATTENTION_DEVICE,
-                    GetSkillImage(SkillTree_Manager.SkillName.ATTENTION_DEVICE),
+                    GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.ATTENTION_DEVICE),
                     Color.yellow);
             }
         }
@@ -369,7 +408,7 @@ public class PlayerBase : EntityBase
     }
 
     readonly string StartMspdBuffKey = "SWAP_START_MSPDBUFF";
-    readonly string StartAtkBuffKey = "SWAP_START_ATKBUFF";
+    readonly string SWAP_ATK_BUFF_KEY = "SWAP_START_ATKBUFF";
     public virtual void OnFieldEnter()
     {
         short diff = (short)(CharacterPrefabsStorage.DifficultyLevel - 1);
@@ -387,10 +426,10 @@ public class PlayerBase : EntityBase
         {
             float[] values = GetSkillValues(SkillTree_Manager.SkillName.SWAP_START_ATK);
             Heal((mHealth - health) * values[0]);
-            ApplyEffect(Effect.AffectedStat.ATK, StartAtkBuffKey, values[1], values[2], Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST);
+            ApplyEffect(Effect.AffectedStat.ATK, SWAP_ATK_BUFF_KEY, values[1], values[2], Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST);
             playerManager.PlayerInvoke_SetSkillUI(
                 SkillTree_Manager.SkillName.SWAP_START_ATK,
-                GetSkillImage(SkillTree_Manager.SkillName.SWAP_START_ATK),
+                GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.SWAP_START_ATK),
                 Color.green);
         }
 
@@ -400,16 +439,16 @@ public class PlayerBase : EntityBase
             ApplyEffect(Effect.AffectedStat.MSPD, StartMspdBuffKey, values[0], 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST);
             playerManager.PlayerInvoke_SetSkillUI(
                 SkillTree_Manager.SkillName.SWAP_START_MSPD,
-                GetSkillImage(SkillTree_Manager.SkillName.SWAP_START_MSPD),
-                Color.green);
+                GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.SWAP_START_MSPD),
+                ColorUtil.mint);
         }
 
         if (HasSkill(SkillTree_Manager.SkillName.SWAP_START_SPECIAL))
         {
             playerManager.PlayerInvoke_SetSkillUI(
                 SkillTree_Manager.SkillName.SWAP_START_SPECIAL,
-                GetSkillImage(SkillTree_Manager.SkillName.SWAP_START_SPECIAL),
-                Color.green);
+                GetSkillImage(SkillType.INVENTIO, SkillTree_Manager.SkillName.SWAP_START_SPECIAL),
+                ColorUtil.mint);
         }
     }
 
@@ -546,56 +585,33 @@ public class PlayerBase : EntityBase
     };
 
     [SerializeField] private GameObject RockPickEffect;
-    private RockGachaSkill RockGachaSkill;
-    private Sprite GetSkillImage(SkillName name)
-    {
-        if (!RockGachaSkill) RockGachaSkill = RockPickEffect.GetComponent<RockGachaSkill>();
-        return RockGachaSkill.GetSkillImage(name);
-    }
 
     readonly SkillName[] NotDisplayOnUI = { 
+        SkillTree_Manager.SkillName.WINGED_STEPS_B,
+        SkillTree_Manager.SkillName.WINGED_STEPS_C,
         SkillTree_Manager.SkillName.SWAP_START_ATK,
         SkillTree_Manager.SkillName.SWAP_START_SPECIAL,
         SkillTree_Manager.SkillName.SWAP_START_MSPD, 
     };
 
+    float WindBladMspdToAspdConversationRate;
     public virtual void GetSkillTreeEffects()
     {
         var SelectedSkills = CharacterPrefabsStorage.Skills.ToList();
-        
-        var ExtraSkill = StageManager.GetExtraSkills();
-        if (ExtraSkill != null) SelectedSkills.AddRange(ExtraSkill);
+
+        ProcessLevelBonusSkill(SelectedSkills);
         
         SelectedSkills = SelectedSkills.Distinct().ToList();
 
-        RockGachaSkill rockGacha = RockPickEffect.GetComponent<RockGachaSkill>();
         if (SelectedSkills.Contains(SkillTree_Manager.SkillName.A_NICE_LOOKING_ROCK))
         {
-            RockBonusSkill.RemoveAll(s => SelectedSkills.Contains(s));
-
-            if (RockBonusSkill.Count > 0)
-            {
-                SkillName bonusSkill = RockBonusSkill[Random.Range(0, RockBonusSkill.Count)];
-                SelectedSkills.Add(bonusSkill);
-
-                GameObject o = Instantiate(RockPickEffect, transform.position + new Vector3(0, 100), Quaternion.identity, transform);
-                RockGachaSkill thisRock = o.GetComponent<RockGachaSkill>();
-                thisRock.SetSkill(bonusSkill);
-
-                if (!NotDisplayOnUI.Contains(bonusSkill))
-                {
-                    playerManager.PlayerInvoke_SetSkillUI(
-                        SkillTree_Manager.SkillName.A_NICE_LOOKING_ROCK,
-                        thisRock.GetSkillImage(bonusSkill),
-                        new Color(0f, 1f, 0.67f));
-                }
-            }
+            ProcessRockBonusSkill(SelectedSkills);
         }
 
         float[] values;
         foreach (var skillName in SelectedSkills)
         {
-            Skills.Add(UpgradesManager._instance.GetUpgradeData(skillName));
+            Skills.Add(skillName, UpgradesManager._instance.GetUpgradeData(skillName));
 
             switch (skillName)
             {
@@ -607,6 +623,7 @@ public class PlayerBase : EntityBase
                 case SkillTree_Manager.SkillName.WINGED_STEPS_B:
                     values = GetSkillValues(SkillTree_Manager.SkillName.WINGED_STEPS_B);
                     ApplyEffect(Effect.AffectedStat.MSPD, "WINGED_STEPS_B_BUFF", values[0], 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST);
+                    WindBladMspdToAspdConversationRate = values[1];
                     break;
 
                 case SkillTree_Manager.SkillName.EQUIPMENT_BLADE:
@@ -644,6 +661,11 @@ public class PlayerBase : EntityBase
 
                     if (CharacterPrefabsStorage.startingPlayer == playerType)
                     {
+                        playerManager.PlayerInvoke_SetSkillUI(
+                                SkillTree_Manager.SkillName.HAIR_RIBBON,
+                                GetSkillImage(SkillTree_Manager.SkillName.HAIR_RIBBON),
+                                ColorUtil.mint
+                            );
                         bAtk = (short)(bAtk * (1 + values[0]));
 
                         if (playerType == PlayerType.MELEE)
@@ -675,6 +697,37 @@ public class PlayerBase : EntityBase
         }
     }
 
+    void ProcessLevelBonusSkill(List<SkillTree_Manager.SkillName> SelectedSkills)
+    {
+        var ExtraSkill = StageManager.GetExtraSkills();
+        if (ExtraSkill != null) SelectedSkills.AddRange(ExtraSkill);
+    }
+
+    void ProcessRockBonusSkill(List<SkillTree_Manager.SkillName> SelectedSkills)
+    {
+        RockBonusSkill.RemoveAll(s => SelectedSkills.Contains(s));
+
+        if (RockBonusSkill.Count > 0)
+        {
+            SkillName bonusSkill = RockBonusSkill[Random.Range(0, RockBonusSkill.Count)];
+            SelectedSkills.Add(bonusSkill);
+
+            GameObject o = Instantiate(RockPickEffect, transform.position + new Vector3(0, 100), Quaternion.identity, transform);
+            RockGachaSkill thisRock = o.GetComponent<RockGachaSkill>();
+            Sprite skillSprite = GetSkillImage(SkillType.INVENTIO, bonusSkill);
+
+            thisRock.SetSkill(bonusSkill, skillSprite);
+
+            if (!NotDisplayOnUI.Contains(bonusSkill))
+            {
+                playerManager.PlayerInvoke_SetSkillUI(
+                    SkillTree_Manager.SkillName.A_NICE_LOOKING_ROCK,
+                    skillSprite,
+                    ColorUtil.mint);
+            }
+        }
+    }
+
     public virtual void OnFieldSwapOut(PlayerBase swapInPlayer)
     {
         swapInPlayer.timerSinceLastAttack = timerSinceLastAttack;
@@ -698,16 +751,25 @@ public class PlayerBase : EntityBase
 
         foreach (var skill in Skills)
         {
-            playerManager.PlayerInvoke_RemoveSkillUI(skill.skillName);
+            playerManager.PlayerInvoke_RemoveSkillUI(skill.Value.skillName);
         }
     }
 
     public override void OnEffectEnd(string key)
     {
         base.OnEffectEnd(key);
-        if (key.Equals(StartAtkBuffKey))
+
+        if (key.Equals(SWAP_ATK_BUFF_KEY))
         {
             playerManager.PlayerInvoke_RemoveSkillUI(SkillTree_Manager.SkillName.SWAP_START_ATK);
+        }
+        else if (key.Equals(WINGED_STEP_A_KEY))
+        {
+            playerManager.PlayerInvoke_RemoveSkillUI(SkillTree_Manager.SkillName.WINGED_STEPS_A);
+        }
+        else if (key.Equals(SPECIAL_MSPD_BUFF_KEY))
+        {
+            playerManager.PlayerInvoke_RemoveSkillUI(SkillTree_Manager.SkillName.SPECIAL_MSPD);
         }
     }
 
@@ -726,14 +788,14 @@ public class PlayerBase : EntityBase
 
     protected void MakeVow(PlayerManager.SkillType skillType)
     {
-        if (!HasSkill(SkillTree_Manager.SkillName.KNOTS) || playerManager.hasVowed || skillType == SkillType.NONE) return;
+        if (!HasSkill(SkillTree_Manager.SkillName.KNOTS) || playerManager.hasVowed || skillType == PlayerManager.SkillType.NONE) return;
 
-        SkillType seal;
+        PlayerManager.SkillType seal;
 
-        if (skillType == SkillType.SPECIAL)
-            seal = SkillType.ULTIMATE;
+        if (skillType == PlayerManager.SkillType.SPECIAL)
+            seal = PlayerManager.SkillType.ULTIMATE;
         else
-            seal = SkillType.SPECIAL;
+            seal = PlayerManager.SkillType.SPECIAL;
 
         playerManager.SetSealSkill(this, seal);
         GameObject vowEffect = Instantiate(VowEffect, transform.position + new Vector3(0, 100), Quaternion.identity, transform);
@@ -827,15 +889,24 @@ public class PlayerBase : EntityBase
         UseSpecial();
     }
 
+    readonly string SPECIAL_MSPD_BUFF_KEY = "SPECIAL_MSPD_BUFF";
     short specialCastCount = 0;
     public virtual void UseSpecial()
     {
         if (HasSkill(SkillTree_Manager.SkillName.SPECIAL_MSPD))
         {
             float[] values = GetSkillValues(SkillTree_Manager.SkillName.SPECIAL_MSPD);
-            float duration = Mathf.Min(values[3], values[1] + specialCastCount * values[2]);
-            ApplyEffect(Effect.AffectedStat.MSPD, "SPECIAL_MSPD_BUFF", values[0], duration, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST);
+            short snapSpecialCastCount = (short)Mathf.Min(specialCastCount, (short)values[3]);
+
+            float duration = values[1] + snapSpecialCastCount * values[2];
+            ApplyEffect(Effect.AffectedStat.MSPD, SPECIAL_MSPD_BUFF_KEY, values[0], duration, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST);
             specialCastCount++;
+
+            playerManager.PlayerInvoke_SetSkillUI(
+                SkillTree_Manager.SkillName.SPECIAL_MSPD,
+                GetSkillImage(SkillTree_Manager.SkillName.SPECIAL_MSPD),
+                ColorUtil.ColorFromHex(ColorUtil.MSPD),
+                snapSpecialCastCount.ToString());
         }
     }
 
@@ -965,6 +1036,7 @@ public class PlayerBase : EntityBase
         }
     }
 
+    readonly string WINGED_STEP_A_KEY = "WINGED_STEPS_A_MSPD_BUFF";
     public float heavyHitterMaxTimer;
     protected float timerSinceLastAttack = 0f;
     protected float GetHeavyHitterMultiplier()
@@ -979,7 +1051,7 @@ public class PlayerBase : EntityBase
     {
         float[] values = GetSkillValues(SkillTree_Manager.SkillName.WINGED_STEPS_A);
         float baseValue = values[1], jumpValue = values[3];
-        string key = "WINGED_STEPS_A_MSPD_BUFF";
+        string key = WINGED_STEP_A_KEY;
         if (MspdBuffs.ContainsKey(key) && MspdBuffs[key].IsInEffect)
         {
             float newValue = MspdBuffs[key].Value + jumpValue;
@@ -996,6 +1068,12 @@ public class PlayerBase : EntityBase
         {
             ApplyEffect(Effect.AffectedStat.MSPD, key, baseValue, values[2], Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST);
         }
+
+        playerManager.PlayerInvoke_SetSkillUI(
+            SkillTree_Manager.SkillName.WINGED_STEPS_A,
+            GetSkillImage(SkillTree_Manager.SkillName.WINGED_STEPS_A),
+            ColorUtil.ColorFromHex(ColorUtil.MSPD),
+            MspdBuffs[key].Value.ToString("F0"));
     }
 
     protected bool IsHeavyHitterMaxed =>
@@ -1033,11 +1111,11 @@ public class PlayerBase : EntityBase
 
         if (HasSkill(SkillTree_Manager.SkillName.ATTENTION_BOOK) && health >= mHealth)
         {
-            float convertRatio = GetSkillValues(SkillTree_Manager.SkillName.ATTENTION_BOOK)[3];
+            float convertRatio = book_AttentionMaxBonusDmg;
             tDmg += (int)((pDmg + mDmg + tDmg) * convertRatio);
         }
 
-        base.DealDamage(target, pDmg, mDmg, tDmg, allowWhenDisabled);
+        base.DealDamage(target, pDmg, mDmg, tDmg, allowWhenDisabled, projectileInfo);
         if (!target.IsAlive())
         {
             OnEnemyDefeat(target);
@@ -1047,21 +1125,36 @@ public class PlayerBase : EntityBase
     int enemyDefeatCount = 0;
     public virtual void OnEnemyDefeat(EntityBase enemy)
     {
+        enemyDefeatCount++;
+
         if (HasSkill(SkillTree_Manager.SkillName.VICTORY_ATK))
         {
             float[] values = GetSkillValues(SkillTree_Manager.SkillName.VICTORY_ATK);
-            float strength = Mathf.Min(values[3], values[0] + values[1] * enemyDefeatCount), duration = values[2];
+            int countToMax = (int)Mathf.Min(enemyDefeatCount, values[3]);
+            float strength = values[0] + values[1] * countToMax, 
+                  duration = values[2];
             ApplyEffect(Effect.AffectedStat.ATK, "VICTORY_ATK_BUFF", strength, duration, Effect.ValueType.PERCENTAGE, EffectPersistType.DECAY);
             ApplyEffect(Effect.AffectedStat.MSPD, "VICTORY_MSPD_BUFF", strength, duration, Effect.ValueType.PERCENTAGE, EffectPersistType.DECAY);
+        
+            playerManager.PlayerInvoke_SetSkillUI(
+                SkillTree_Manager.SkillName.VICTORY_ATK, 
+                GetSkillImage(SkillTree_Manager.SkillName.VICTORY_ATK),
+                ColorUtil.ColorFromHex(ColorUtil.ATK),
+                countToMax.ToString());
         }
 
         if (HasSkill(SkillTree_Manager.SkillName.VICTORY_REFRESH))
         {
             float[] values = GetSkillValues(SkillTree_Manager.SkillName.VICTORY_REFRESH);
-            ReduceSpecialCooldown(Mathf.Min(values[2], values[0] + values[1] * enemyDefeatCount), CooldownReductionType.PERCENTAGE_FULL);
-        }
+            int countToMax = (int)Mathf.Min(enemyDefeatCount, values[2]);
+            ReduceSpecialCooldown(values[0] + values[1] * countToMax, CooldownReductionType.PERCENTAGE_FULL);
 
-        enemyDefeatCount++;
+            playerManager.PlayerInvoke_SetSkillUI(
+                SkillTree_Manager.SkillName.VICTORY_REFRESH,
+                GetSkillImage(SkillTree_Manager.SkillName.VICTORY_REFRESH),
+                ColorUtil.mint,
+                countToMax.ToString());
+        }
     }
 
     public enum CooldownReductionType

@@ -614,6 +614,8 @@ public class PlayerRanged : PlayerBase
 
     [SerializeField] Transform LockIn;
     EntityBase lockInTarget;
+    [SerializeField] Color ExtraFlowerColor_1;
+    [SerializeField] Color ExtraFlowerColor_2;
     public IEnumerator CastSkill()
     {
         if (!IsAlive()) yield break;
@@ -726,7 +728,7 @@ public class PlayerRanged : PlayerBase
                             lifeSpan: Skill_ProjLifeSpan,
                             targetType: typeof(EnemyBase));
 
-                        o2.GetComponent<SpriteRenderer>().color = new(0, 0.76f, 1f);
+                        o2.GetComponent<SpriteRenderer>().color = ExtraFlowerColor_1;
                     }
                 }
                 angleOffset += 6;
@@ -752,7 +754,7 @@ public class PlayerRanged : PlayerBase
                         acceleration: speed * 2,
                         lifeSpan: Skill_ProjLifeSpan * 0.6f,
                         targetType: typeof(EnemyBase));
-                    o3.GetComponent<SpriteRenderer>().color = Color.yellow;
+                    o3.GetComponent<SpriteRenderer>().color = ExtraFlowerColor_2;
 
                     angle *= -1;
                     angleInRadians = angle * Mathf.Deg2Rad;
@@ -850,6 +852,7 @@ public class PlayerRanged : PlayerBase
         }
     }
 
+    [SerializeField] Color PhantomFlowerColor;
     public IEnumerator CreateExtraFlowers(Vector3 position, float duration)
     {
         float angleOffset = 0;
@@ -899,7 +902,7 @@ public class PlayerRanged : PlayerBase
                         acceleration: speed,
                         lifeSpan: lifeSpan,
                         targetType: typeof(EnemyBase));
-                    o.GetComponent<SpriteRenderer>().color = new(0, 1f, 0.52f);
+                    o.GetComponent<SpriteRenderer>().color = PhantomFlowerColor;
                 }
                 angleOffset += 6;
             }

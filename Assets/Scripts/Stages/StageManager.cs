@@ -473,7 +473,7 @@ public class StageManager : MonoBehaviour
     {
         var Skills = player.Skills;
         float[] values;
-        foreach (UpgradeData skill in Skills)
+        foreach (UpgradeData skill in Skills.Values)
         {
             values = skill.values;
             switch (skill.skillName)

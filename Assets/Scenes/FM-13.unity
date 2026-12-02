@@ -395,7 +395,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2759397622582439361, guid: 677b10a779982cb4ca974f8ec47f17f5, type: 3}
       propertyPath: showTooltips
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2759397622582439361, guid: 677b10a779982cb4ca974f8ec47f17f5, type: 3}
       propertyPath: enemyCheckpoints.Array.size
@@ -4396,6 +4396,7 @@ MonoBehaviour:
   KillgateEnemies:
   - {fileID: 40464713}
   MessagePrefab: {fileID: 859200677158689519, guid: 83809a5602c5d1b429556647a0fc6c11, type: 3}
+  CustomMessage: 
 --- !u!1 &2096188858
 GameObject:
   m_ObjectHideFlags: 0
@@ -17501,6 +17502,7 @@ MonoBehaviour:
   DarkZoneEffectPrefab: {fileID: 893627619620585502, guid: 29c0bd2c4c6bee14ba561d51a6373827, type: 3}
   P_VisionReductionPercent: 0.4
   E_VisionReductionPercent: 0.5
+  MinRange: 200
 --- !u!483693784 &1202680891211751057
 TilemapRenderer:
   m_ObjectHideFlags: 0

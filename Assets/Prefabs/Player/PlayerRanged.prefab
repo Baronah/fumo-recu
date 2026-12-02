@@ -1502,10 +1502,13 @@ MonoBehaviour:
   VowEffect: {fileID: 527307714247096227, guid: d8aafdc348fa5d34ebc17a73b75453e6, type: 3}
   WindanthemBar: {fileID: 3436828054658134337}
   WindanthemMaxEffect: {fileID: 1778343450262027836}
-  Skills: 
   WindAnthemAspdBuffAmount: 12
   WindAnthemAspdBuffDuration: 15
   WindAnthemAspdBuffCap: 72
+  blade_LowHpThreshold: 0
+  blade_MaxDamageUp: 0
+  scope_MaxRangeThreshold: 0
+  scope_MaxDamageUp: 0
   AllowVow: {fileID: 7622534018102843030}
   RockPickEffect: {fileID: 2065466168563246693, guid: e5f5c8d983ad1e441a274419c9f3738f, type: 3}
   UltimateShockwaveEffect: {fileID: 848363566047558353, guid: f612ed0de3bf7c94fabe91665976febb, type: 3}
@@ -1533,20 +1536,12 @@ MonoBehaviour:
   FreezeCastDuration: 0.1
   IllusionPrefab: {fileID: 4804969973133499271, guid: 09bcf3452a6a99f4a94ce939d3a3fc57, type: 3}
   SkillSfx: {fileID: 3379531209446343463}
-  PhantomAtkInherit: 0.5
-  SP_SkillMaxRefund: 0.9
-  SP_MinWinForRefundMax: 0.5
-  MaxRefund: 0.8
-  MinWindowForMaxRefund: 1
-  FreezeChargeCDRefund: 0.15
-  FreezeConductDebuff: 50
-  FreezeHoldMax: 6
-  SuperConnductUI: {fileID: 3751489607071764291, guid: f8a8bf475fedc114584963d81e58bf03, type: 3}
   LockIn: {fileID: 5049170594558814819}
-  lockInDamageFalloff: 0.01
-  lockInDamageMulMin: 0.3
+  ExtraFlowerColor_1: {r: 1, g: 0.28490567, b: 0.9759528, a: 1}
+  ExtraFlowerColor_2: {r: 1, g: 0, b: 0.5459714, a: 1}
   MaxExtraFlowers: 3
   FlowerMaxDuration: 2
+  PhantomFlowerColor: {r: 0.87169814, g: 0, b: 0.77818257, a: 1}
 --- !u!82 &770774110143472001
 AudioSource:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class Candle : EnemyBase
 {
+    public float DisableTimeOnFreeze = 10f;
     [SerializeField] private GameObject Manager;
     [SerializeField] private float movementThreshold = 0.5f;
 
@@ -65,6 +66,7 @@ public class Candle : EnemyBase
 
     public override void OnFreezeEnter()
     {
+        if (FreezeTimer < DisableTimeOnFreeze) FreezeTimer = DisableTimeOnFreeze;
         base.OnFreezeEnter();
         ApplyEffect(Effect.AffectedStat.ARNG, "CANDLE_FREEZE_DEBUFF", -100f, 9999f, Effect.ValueType.PERCENTAGE);
     }
