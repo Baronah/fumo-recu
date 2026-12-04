@@ -416,17 +416,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7022819862923136742, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8117222602758807740, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
       propertyPath: m_Offset.y
       value: -1.5
       objectReference: {fileID: 0}
     - target: {fileID: 8775152862550477468, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
       propertyPath: m_Value
-      value: 110
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8775152862550477468, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
       propertyPath: m_MaxValue
-      value: 110
+      value: 100
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7523077825662678453, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
@@ -483,12 +487,12 @@ MonoBehaviour:
   b_attackInterval: 2
   MIN_PHYSICAL_DMG: 0.05
   MIN_MAGICAL_DMG: 0.1
-  health: 110
+  health: 100
   atk: 15
-  def: 15
+  def: 10
   res: 10
   ASPD: 100
-  moveSpeed: 200
+  moveSpeed: 230
   attackRange: 60
   attackWindupTime: 0.45
   attackInterval: 2
@@ -515,7 +519,7 @@ MonoBehaviour:
   ProjectileSpeed: 1000
   ccBar: {fileID: 213708085101629738}
   AttackAnimation: {fileID: 7400000, guid: 7d08df8c00c3b8649bf4b5a495e316f0, type: 2}
-  FeetCollider: {fileID: 0}
+  FeetCollider: {fileID: 8713034303056187276}
   sfxs:
   - {fileID: -9120536778963195246}
   - {fileID: -3103988590971960884}
@@ -527,7 +531,7 @@ MonoBehaviour:
   MagicalDodgeChance: 0
   preferredMoveAnimationPlaySpeed: 1.7
   preferredAttackAnimationSpeed: 0.85
-  IsComponentsInitialized: 0
+  IsComponentsInitialized: 1
   HasOnStartCoroutine: 1
   IsBeingLevitated: 0
   LevitationEffect: {fileID: 417558286537648062}
@@ -769,5 +773,10 @@ SpriteRenderer:
 --- !u!4 &6176434162923503628 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6772246562461740860, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
+  m_PrefabInstance: {fileID: 598064488222093104}
+  m_PrefabAsset: {fileID: 0}
+--- !u!58 &8713034303056187276 stripped
+CircleCollider2D:
+  m_CorrespondingSourceObject: {fileID: 8117222602758807740, guid: f3221dbae6b487b49907a796747ecac4, type: 3}
   m_PrefabInstance: {fileID: 598064488222093104}
   m_PrefabAsset: {fileID: 0}

@@ -154,7 +154,7 @@ public class PlayerMelee : PlayerBase
         SkillEffect_2.SetActive(HasSkill(SkillTree_Manager.SkillName.JUGGERNAUNT_IGNITE) && skillActive);
         SkillEffect_2.transform.localScale = DoTEffectScaleBase * (DoTRadius / DoTRadiusBase);
 
-        SkillEffect.SetActive(!SkillEffect_2.activeSelf && skillActive);
+        SkillEffect.SetActive(skillActive);
 
         BlackflashEffect.SetActive(IsAlive() && AtkBuffs.ContainsKey("BLACKFLASH_ATK_BUFF") && AtkBuffs["BLACKFLASH_ATK_BUFF"].IsInEffect);
         SkillBarObj.SetActive(skillActive);
@@ -221,57 +221,52 @@ public class PlayerMelee : PlayerBase
         if (!playerManager.FirstBlackFlash) UpgradeBlackflash();
     }
 
-    protected override void GetVow()
+    protected override void GetVow_Special()
     {
-        var skill = playerManager.GetVowSkill(this);
-        if (skill == SkillType.NONE) return;
-        
-        if (skill == SkillType.SPECIAL)
-        {
-            DashCooldown *= 0.55f;
-            DashDuration *= 1.5f;
+        DashCooldown *= 0.55f;
+        DashDuration *= 1.5f;
 
-            ApplyEffect(Effect.AffectedStat.ATK, "VOW_ATK_BUFF", 15f, 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST, false);
-            ApplyEffect(Effect.AffectedStat.MSPD, "VOW_MSPD_BUFF", 10f, 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST, false);
-            ApplyEffect(Effect.AffectedStat.DEF, "VOW_DEF_BUFF", 10f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.ATK, "VOW_ATK_BUFF", 15f, 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.MSPD, "VOW_MSPD_BUFF", 10f, 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.DEF, "VOW_DEF_BUFF", 10f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
 
-            Up_DashSlowPercentage += 20f;
+        Up_DashSlowPercentage += 20f;
 
-            Up_DashDamageScale += 1f;
-            Up_DashDeflectHealPercentage += 0.2f;
-            Up_DashAfterImagePersistTime = DashCooldown;
+        Up_DashDamageScale += 1f;
+        Up_DashDeflectHealPercentage += 0.2f;
+        Up_DashAfterImagePersistTime = DashCooldown;
 
-            BL_AtkBuff += 50f;
-            BL_BuffDur += 1f;
-        }
-        else
-        {
-            UltCooldown *= 0.7f;
-            SkillDuration += 2;
-            BurstHeal_HpPercentage += 0.1f;
-            HealPerSecond_HpPercentage += 0.02f;
-            AtkBoost += 0.2f;
-            ResBoost += 10;
-            SpeedBoost += 0.15f;
+        BL_AtkBuff += 50f;
+        BL_BuffDur += 1f;
+    }
 
-            ApplyEffect(Effect.AffectedStat.DEF, "VOW_DEF_BUFF", 10f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
-            ApplyEffect(Effect.AffectedStat.RES, "VOW_RES_BUFF", 10f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
-            ApplyEffect(Effect.AffectedStat.ASPD, "VOW_ASPD_BUFF", 15f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
+    protected override void GetVow_Ultimate()
+    {
+        UltCooldown *= 0.7f;
+        SkillDuration += 2;
+        BurstHeal_HpPercentage += 0.1f;
+        HealPerSecond_HpPercentage += 0.02f;
+        AtkBoost += 0.2f;
+        ResBoost += 10;
+        SpeedBoost += 0.15f;
 
-            PullRadius += 100f;
-            DoTRadius += 100f;
-            AoERadius += 50f;
+        ApplyEffect(Effect.AffectedStat.DEF, "VOW_DEF_BUFF", 10f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.RES, "VOW_RES_BUFF", 10f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.ASPD, "VOW_ASPD_BUFF", 15f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
 
-            ExtendDurationMaxRatio += 1f;
+        PullRadius += 100f;
+        DoTRadius += 100f;
+        AoERadius += 50f;
 
-            RimDoTAtkScale += 0.125f;
-            RimDefShredValue += 5f;
+        ExtendDurationMaxRatio += 1f;
 
-            PullDebuffValue += 17f;
+        RimDoTAtkScale += 0.125f;
+        RimDefShredValue += 5f;
 
-            AfterShockDamageConversionRatio = 1f;
-            AfterShockExplodeSlowTime += 0.5f;
-        }
+        PullDebuffValue += 17f;
+
+        AfterShockDamageConversionRatio = 1f;
+        AfterShockExplodeSlowTime += 0.5f;
     }
 
     float dashCooldownTimer = 9999f;
@@ -581,7 +576,7 @@ public class PlayerMelee : PlayerBase
                 BL_BuffDur, 
                 Effect.ValueType.PERCENTAGE, 
                 EffectPersistType.DECAY);
-            DisplayDamage("<color=black><size=60>BLACKFLASH!</size></color>", new(0, 55));
+            DisplayDamage("<color=black>BLACKFLASH!</color>", new(0, 55));
             playerManager.MakeCameraShake(0.6f, 0.4f);
             if (upgradeBL) defPen += BL_DefPen;
         }

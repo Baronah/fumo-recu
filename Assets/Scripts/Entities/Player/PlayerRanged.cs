@@ -237,50 +237,45 @@ public class PlayerRanged : PlayerBase
         else CancelSkill();
     }
 
-    protected override void GetVow()
+    protected override void GetVow_Special()
     {
-        var skill = playerManager.GetVowSkill(this);
-        if (skill == SkillType.NONE) return;
+        FreezeCooldown *= 0.8f;
+        FreezeDurationMax *= 1.4f;
+        FreezeDurationMin += 0.5f;
+        FreezeRange += 150f;
+        MinDistanceForFreezeDuration += 75f;
 
-        if (skill == SkillType.SPECIAL)
-        {
-            FreezeCooldown *= 0.8f;
-            FreezeDurationMax *= 1.4f;
-            FreezeDurationMin += 0.5f;
-            FreezeRange += 150f;
-            MinDistanceForFreezeDuration += 75f;
+        ApplyEffect(Effect.AffectedStat.ATK, "VOW_ATK_BUFF", 15f, 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.ASPD, "VOW_ASPD_BUFF", 15f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.ARNG, "VOW_ARNG_BUFF", 50f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
 
-            ApplyEffect(Effect.AffectedStat.ATK, "VOW_ATK_BUFF", 15f, 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST, false);
-            ApplyEffect(Effect.AffectedStat.ASPD, "VOW_ASPD_BUFF", 15f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
-            ApplyEffect(Effect.AffectedStat.ARNG, "VOW_ARNG_BUFF", 50f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
+        FreezeChargeCDRefund += 0.03f;
+        FreezeConductDebuff += 20f;
+        FreezeHoldMax += 1f;
+    }
 
-            FreezeChargeCDRefund += 0.03f;
-            FreezeConductDebuff += 20f;
-            FreezeHoldMax += 1f;
-        }
-        else
-        {
-            SkillCooldown *= 0.67f;
-            SkillDuration += 1;
-            Skill_AtkInterval *= 0.8f;
-            Skill_DamageMulitplier *= 1.2f;
-            Skill_ProjLifeSpan += 0.5f;
+    protected override void GetVow_Ultimate()
+    {
+        SkillCooldown *= 0.67f;
+        SkillDuration += 1;
+        Skill_AtkInterval *= 0.8f;
+        Skill_DamageMulitplier *= 1.2f;
+        Skill_ProjLifeSpan += 0.5f;
 
-            ApplyEffect(Effect.AffectedStat.MSPD, "VOW_MSPD_BUFF", 12f, 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST, false);
-            ApplyEffect(Effect.AffectedStat.RES, "VOW_RES_BUFF", 15f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
-            ApplyEffect(Effect.AffectedStat.DEF, "VOW_DEF_BUFF", 10f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.MSPD, "VOW_MSPD_BUFF", 12f, 9999f, Effect.ValueType.PERCENTAGE, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.RES, "VOW_RES_BUFF", 15f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
+        ApplyEffect(Effect.AffectedStat.DEF, "VOW_DEF_BUFF", 10f, 9999f, Effect.ValueType.FLAT, EffectPersistType.PERSIST, false);
 
-            SP_SkillMaxRefund = 0.98f;
-            MaxRefund = 0.9f;
+        SP_SkillMaxRefund = 0.98f;
+        MaxRefund = 0.9f;
 
-            MaxExtraFlowers++;
-            FlowerMaxDuration += 1f;
+        MaxExtraFlowers++;
+        FlowerMaxDuration += 1f;
 
-            Skill_LockInDamageFalloff -= 0.003f;
-            Skill_LockInDamageMulMin += 0.1f;
+        Skill_LockInDamageFalloff -= 0.003f;
+        Skill_LockInDamageMulMin += 0.1f;
 
-            PhantomAtkInherit += 0.2f;
-        }
+        PhantomAtkInherit += 0.2f;
     }
 
     public override void UseSkill()

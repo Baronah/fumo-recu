@@ -5066,7 +5066,7 @@ MonoBehaviour:
   MIN_MAGICAL_DMG: 0.1
   health: 125
   atk: 35
-  def: 5
+  def: 10
   res: 0
   ASPD: 100
   moveSpeed: 190

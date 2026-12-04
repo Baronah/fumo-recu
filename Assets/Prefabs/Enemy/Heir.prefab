@@ -308,7 +308,7 @@ MonoBehaviour:
   def: 0
   res: 30
   ASPD: 100
-  moveSpeed: 105
+  moveSpeed: 110
   attackRange: 30
   attackWindupTime: 0.11
   attackInterval: 0.16

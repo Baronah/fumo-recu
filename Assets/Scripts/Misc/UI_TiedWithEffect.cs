@@ -26,7 +26,7 @@ public class UI_TiedWithEffect : MonoBehaviour
     }
 
     protected bool IsInEffect => 
-        Target.IsAlive() 
+        Target.IsAlive(countRevive: true)
         && TargetDictionary.ContainsKey(Key) 
         && TargetDictionary[Key].IsInEffect;
     protected virtual void Update()

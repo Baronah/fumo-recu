@@ -328,6 +328,7 @@ MonoBehaviour:
   enemyCode: 0
   size: 0
   CanDetectPlayer: 1
+  IsDevice: 0
   TooltipsPrefab: {fileID: 1652133031232168661, guid: 9194e1666b4b1db4b8a691a7e38af9ef, type: 3}
   TooltipsHoldtime: 5
   Description: A hunting hound trained and utilized by locals since ancient times.

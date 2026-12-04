@@ -832,7 +832,30 @@ public class PlayerBase : EntityBase
         }
     }
 
-    protected virtual void GetVow()
+    protected bool VowApplied = false;
+    protected void GetVow()
+    {
+        var skill = playerManager.GetVowSkill(this);
+        if (skill == PlayerManager.SkillType.NONE || VowApplied) return;
+
+        if (skill == PlayerManager.SkillType.SPECIAL)
+        {
+            GetVow_Special();
+        }
+        else if (skill == PlayerManager.SkillType.ULTIMATE)
+        {
+            GetVow_Ultimate();
+        }
+
+        VowApplied = true;
+    }
+
+    protected virtual void GetVow_Special()
+    {
+
+    }
+
+    protected virtual void GetVow_Ultimate()
     {
 
     }
@@ -971,10 +994,12 @@ public class PlayerBase : EntityBase
         LockoutMovementOnAttackCoroutine = StartCoroutine(LockoutMovementsOnAttack());
     }
 
+    List<EntityBase> OnAttackCompleteTargetsCache = new();
     public override IEnumerator OnAttackComplete()
     {
-        var targets = SearchForEntitiesAroundCertainPoint(typeof(EnemyBase), AttackPosition.position, attackRange);
-        foreach (var target in targets)
+        OnAttackCompleteTargetsCache.Clear();
+        OnAttackCompleteTargetsCache = SearchForEntitiesAroundCertainPoint(typeof(EnemyBase), AttackPosition.position, attackRange);
+        foreach (var target in OnAttackCompleteTargetsCache)
         {
             if (!target || !target.IsAlive()) continue;
             DealDamage(target, atk);

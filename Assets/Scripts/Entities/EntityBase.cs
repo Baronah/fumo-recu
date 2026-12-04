@@ -1278,9 +1278,13 @@ public class EntityBase : MonoBehaviour
         DamagePopupObjectPool.Instance.ShowDamagePopup(msg, transform.position + offset);
     }
 
-    public virtual bool IsAlive() => health > 0;
+    public virtual bool IsAlive(bool countRevive = false)
+    {
+        if (countRevive) return health > 0 || canRevive;
+        return health > 0;
+    }
 
-    public virtual bool IsConsideredActive() => IsAlive() || canRevive;
+    public virtual bool IsConsideredActive() => IsAlive(true);
 
     public virtual void Move()
     {
